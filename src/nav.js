@@ -21,8 +21,8 @@ export function NavRow({ showLogo = true }) {
         </a>`}
       <div class="navrow__actions fA">
         <button class="navrow__login" onClick=${() => openModal({ type: "login" })}>Log in</button>
-        <button class="pill" onClick=${() => openModal({ type: "demo" })}>See a demo</button>
-        <button class="pill" onClick=${() => openModal({ type: "signup" })}>Sign up</button>
+        <button class="pill" onClick=${() => openModal({ type: "demo" })}>Get a demo</button>
+        <button class="pill pill--purple" onClick=${() => openModal({ type: "signup" })}>Sign up</button>
       </div>
     </div>
   `;

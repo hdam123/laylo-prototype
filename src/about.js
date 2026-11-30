@@ -62,15 +62,19 @@ const DROP_PATH = "M436.653 171.117C436.289 180.611 432.515 189.39 426.033 196.2
 
 // Record sleeves in Laylo's own look: Die Grotesk caps, the purple / light blue / ink / white palette,
 // and the wordmark's drop. Four covers in one row; on hover the cover lifts a touch and the vinyl peeks out.
+const Drop = ({ cls }) => html`<svg class=${cls} viewBox="355 62 86 152" aria-hidden="true"><path d=${DROP_PATH} /></svg>`;
 const COVERS = [
-  { top: ["Laylo records", "01 / Side A"], bottom: [["A battle of", "the bands."], "33⅓ RPM"],
-    art: html`<span class="ab-orbit"><span class="ab-orbit__label"><img src=${A("logo.svg")} alt="" /><small>The beginning</small></span></span>` },
-  { top: ["An unexpected duo", "02 / Side A"], bottom: [["Two founders.", "One frequency."], "Cofounders"],
-    art: html`<span class="ab-cover__founders">Alec<br />& Saj.</span>` },
-  { top: ["The people behind it", "03 / Side A"], bottom: [["The Laylo crew"], "Stereo"],
-    art: html`<span class="ab-cover__team">Good<br />people.<br /><em>Great<br />taste.</em></span><span class="ab-cover__stamp">All<br />together<br />now</span>` },
-  { top: ["Our reason for being", "04 / Side B"], bottom: [["Own your audience.", "Make your own noise."], "On repeat"],
-    art: html`<span class="ab-cover__mission">Fans<br />first.</span><svg class="ab-cover__drop" viewBox="355 62 86 152" aria-hidden="true"><path d=${DROP_PATH} /></svg>` },
+  { top: ["Laylo Records", "01"], bottom: [["The Prologue"], "Est. 2017"],
+    art: html`<span class="ab-cv0__pill">Since 2017</span><img class="ab-cv0__mark" src=${A("wordmark.svg")} alt="" />` },
+  { top: ["An unexpected duo", "02"], bottom: [["The Founders"], "Side A"],
+    art: html`<span class="ab-cv1__title">Alec<br />& Saj.</span>
+      <span class="ab-cv1__duo"><i></i><i></i></span>
+      <span class="ab-cv1__tags"><span>CEO</span><span>CTO</span></span>` },
+  { top: ["The people behind it", "03"], bottom: [["The Band"], "Side A"],
+    art: html`<span class="ab-cv2__title">Good<br />people.<br /><em>Great<br />taste.</em></span>
+      <span class="ab-cv2__crew">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => html`<${Drop} key=${k} cls=${"ab-cv2__d ab-cv2__d--" + (k % 3)} />`)}</span>` },
+  { top: ["Our reason for being", "04"], bottom: [["Mission"], "Side B"],
+    art: html`<span class="ab-cv3__title">Fans<br />first.</span><${Drop} cls="ab-cv3__drop" />` },
 ];
 
 const Sleeve = ({ c, i }) => {
@@ -81,9 +85,9 @@ const Sleeve = ({ c, i }) => {
       <span class="ab-rec__art">
         <span class="ab-rec__disc" aria-hidden="true"><span class="fB">Laylo<br />33⅓</span></span>
         <span class="ab-rec__sleeve fC" aria-hidden="true">
-          <span class="ab-cover__row ab-cover__row--top fB"><span>${cv.top[0]}</span><span>${cv.top[1]}</span></span>
+          <span class="ab-cover__row ab-cover__row--top saans"><span>${cv.top[0]}</span><span>${cv.top[1]}</span></span>
           ${cv.art}
-          <span class="ab-cover__row ab-cover__row--bottom fB">
+          <span class="ab-cover__row ab-cover__row--bottom saans">
             <span>${cv.bottom[0].map((l, k) => html`${k ? html`<br />` : ""}${l}`)}</span><span>${cv.bottom[1]}</span>
           </span>
           <span class="ab-rec__lift"><${Arrow} /></span>
@@ -215,29 +219,36 @@ function Founders() {
     </section>`;
 }
 
+// Heads of department: the intro and "join us" on one row, then a 3 × 3 grid of portraits.
 function Team() {
   const root = useRef();
   useEntrance(root);
   return html`
     <section class="ab-team" id="ab-team" ref=${root} data-nav="dark">
       <${Head} label=${TEAM.label} title=${TEAM.title} lead=${TEAM.lead} />
-      <div class="ab-team__grid">
-        <div class="ab-team__intro" data-rise>
-          <p class="cs-q24 fC">${TEAM.intro}</p>
-          <div class="ab-team__join">
-            <p class="cs-body fA">${TEAM.join.text}</p>
-            <${Tag} tone="light" href=${TEAM.join.href}>${TEAM.join.cta}</${Tag}>
-          </div>
+      <div class="ab-team__intro" data-rise>
+        <p class="cs-q24 fC">${TEAM.intro}</p>
+        <div class="ab-team__join">
+          <p class="cs-body fA">${TEAM.join.text}</p>
+          <${Tag} tone="light" href=${TEAM.join.href}>${TEAM.join.cta}</${Tag}>
         </div>
-        ${TEAM.people.map((p, i) => html`
-          <a key=${p.name} class="cs-card ab-member" href=${p.href} target="_blank" rel="noopener" data-rise=${i + 1}>
-            <span class="cs-card__img ab-member__img"><img src=${p.img} alt=${p.name} loading="lazy" /></span>
+      </div>
+      <div class="ab-team__grid">
+        ${TEAM.people.map((p, i) => {
+          const body = html`
+            <span class="cs-card__img ab-member__img">
+              ${p.img ? html`<img src=${p.img} alt=${p.name} loading="lazy" />`
+                : html`<span class="ab-member__ph"><svg viewBox="355 62 86 152" aria-hidden="true"><path d=${DROP_PATH} /></svg><small class="fB">Photo to come</small></span>`}
+            </span>
+            <span class="cs-card__row fA ab-member__n"><span>${String(i + 1).padStart(2, "0")}</span>${p.href && html`<${Arrow} />`}</span>
             <span class="cs-card__name fC">${p.name}</span>
             <span class="cs-card__row fA"><span>${p.role}</span></span>
-            <span class="cs-card__rule"></span>
-            <span class="cs-body fA ab-member__bio">${p.bio}</span>
-            <span class="cs-card__row fA ab-member__cta"><span>${p.cta} <${Arrow} /></span></span>
-          </a>`)}
+            <span class="cs-card__rule"></span>`;
+          const cls = "cs-card ab-member" + (p.placeholder ? " ab-member--ph" : "");
+          return p.href
+            ? html`<a key=${i} class=${cls} href=${p.href} target="_blank" rel="noopener" data-rise=${i % 3}>${body}</a>`
+            : html`<div key=${i} class=${cls} data-rise=${i % 3}>${body}</div>`;
+        })}
       </div>
     </section>`;
 }
@@ -292,7 +303,7 @@ function Cta() {
       <h2 class="h-xl fC"><${Lines} lines=${CTA.title} /></h2>
       <div class="cs-cta__copy" data-rise>
         <p class="fA">${CTA.body}</p>
-        <${Tag} tone="light" onClick=${() => openModal({ type: "demo" })}>Book a demo</${Tag}>
+        <${Tag} tone="light" onClick=${() => openModal({ type: "demo" })}>Get a demo</${Tag}>
       </div>
     </section>`;
 }

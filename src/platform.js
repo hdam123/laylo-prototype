@@ -31,7 +31,7 @@ const CapMedia = ({ c }) => {
     <div class="pf__capMedia">
       <img src=${c.img} alt=${c.alt} />
       <div class="pf__capBubbles">
-        <span class="pf__bubble pf__bubble--fan"><img src=${A("fan-avatar.jpg")} alt="" />Replied to your story: <b>${c.reply}</b></span>
+        <span class="pf__bubble pf__bubble--fan"><img src=${A("fan-avatar.jpg")} alt="" />Commented on your post: <b>${c.reply}</b></span>
         <span class="pf__bubble pf__bubble--laylo"><img src=${A("logo.svg")} alt="Laylo" />${c.dm}</span>
       </div>
     </div>`;
@@ -41,6 +41,7 @@ const CapMedia = ({ c }) => {
       <div class="pf__browserBody">
         <img src=${c.img} alt=${c.alt} />
         <div class="pf__embed">
+          <span class="pf__embedEye">${c.form.eyebrow}</span>
           <b class="fB">${c.form.title}</b>
           <span class="pf__embedField">${c.form.field}</span>
           <span class="pf__embedCta">${c.form.cta}</span>
@@ -57,7 +58,7 @@ const CaptureCards = () => html`
         <div class="pf__capHead">
           <span class="pf__capName fC">${c.name}</span>
           ${c.key === "socials"
-            ? html`<span class="pf__capIcons">${["icon-instagram.png", "icon-spotify.png", "icon-linktree.png"].map((f) => html`<img key=${f} src=${A(f)} alt="" />`)}</span>`
+            ? html`<span class="pf__capIcons">${c.icons.map((f) => html`<img key=${f} src=${A(f)} alt="" />`)}</span>`
             : html`<span class="pf__capSub fA">${c.sub}</span>`}
         </div>
         <${CapMedia} c=${c} />

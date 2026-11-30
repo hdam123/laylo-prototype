@@ -33,7 +33,7 @@ function ToolInfo({ modal }) {
       <p class="modal__sub fA">${t.body}</p>
       <div class="modal__actions">
         <button class="pill pill--purple" onClick=${() => openModal({ type: "signup", context: t.name })}>Start with ${t.name}</button>
-        <button class="pill" onClick=${() => openModal({ type: "demo", context: t.name })}>See a demo</button>
+        <button class="pill" onClick=${() => openModal({ type: "demo", context: t.name })}>Get a demo</button>
       </div>
     </div>`;
 }

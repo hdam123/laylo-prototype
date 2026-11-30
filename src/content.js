@@ -46,11 +46,13 @@ export const AI_AGENTS = {
 // Copy is PLACEHOLDER: Laylo will align it with the broader capture story.
 export const CAPTURE = [
   { key: "irl", name: "IRL", sub: "Live events", img: A("s3-after.jpg"), alt: "Artist on stage in front of a festival crowd",
-    chip: { title: "Scan to join the list", value: "+2,431 tonight" } },
-  { key: "socials", name: "Socials", sub: "Stories, posts & DMs", img: A("strip-14.jpg"), alt: "Artist portrait",
-    reply: "DROP", dm: "Here’s your early access link ↗" },
+    chip: { title: "Scan for presale access", value: "+2,431 tonight" } },
+  // Socials: Instagram and TikTok in the header; the bubble is comment capture (Meta: Instagram / Facebook comments).
+  { key: "socials", name: "Socials", sub: "Comments, stories & DMs", img: A("strip-14.jpg"), alt: "Artist portrait",
+    icons: ["icon-instagram.png", "icon-tiktok.svg"], reply: "DROP", dm: "Here’s your early access link ↗" },
   { key: "online", name: "Online", sub: "The artist’s website", img: A("hero-show.jpg"), alt: "Artist photo on their website",
-    site: "diplo.com", form: { title: "Join the list", field: "Phone number", cta: "Get early access" } },
+    // The embed sells the drop itself, not a mailing list.
+    site: "diplo.com", form: { eyebrow: "New album · Friday", title: "Hear it first", field: "Phone number", cta: "Text me when it drops" } },
 ];
 
 export const FAN_CARD = [
@@ -176,14 +178,14 @@ export const TOOL_GROUPS = [
       { icon: T("mail"), name: "Email", body: "Schedule and send automated emails to keep fans engaged.", cta: "Learn more", action: "learn" },
       { icon: T("phone_iphone"), name: "Custom number", body: "Message fans from a unique, dedicated phone number that they can save to contacts.", cta: "Get your number", action: "start" },
       { icon: T("voicemail"), name: "Voicemail", body: "Let fans call in, leave messages, hear from you, and join your list, all through voicemail.", cta: "Learn more", action: "learn" },
-      { icon: T("mark_chat_read"), name: "WhatsApp", body: "Reach fans on the app they already use, with drop alerts and presale codes delivered straight to WhatsApp.", cta: "Learn more", action: "learn" }, // PLACEHOLDER copy
+      { icon: T("whatsapp"), name: "WhatsApp", body: "Reach fans on the app they already use, with drop alerts and presale codes delivered straight to WhatsApp.", cta: "Learn more", action: "learn" }, // PLACEHOLDER copy
     ],
   },
   {
     label: "AI Agents",
     intro: "Agents that keep selling after the drop.", // PLACEHOLDER copy
     tools: [
-      { icon: T("file_export"), name: "Abandoned Cart", body: "Send personalized texts in your voice, with a discount code if they need a nudge. No setup needed.", cta: "Discover this agent", action: "learn" },
+      { icon: T("abandoned_cart"), name: "Abandoned Cart", body: "Send personalized texts in your voice, with a discount code if they need a nudge. No setup needed.", cta: "Discover this agent", action: "learn" },
       { icon: T("photo_camera"), name: "UGC", body: "Finds fan moments worth keeping, and connects with UGC tools you already use for permission & access.", cta: "Discover this agent", action: "learn" },
       { icon: T("confirmation_number"), name: "Ticket Sales", body: "Turn RSVPs into sold-out shows. Your Agent texts fans with real-time ticketing data and brings them back to buy.", cta: "Discover this agent", action: "learn" },
       { icon: T("explore"), name: "Discovery", body: "Finds new fans who look like your best ones and brings them into your next drop.", cta: "Discover this agent", action: "learn" }, // PLACEHOLDER copy
@@ -212,14 +214,15 @@ export const HERO_CASES = [
     key: "tour", word: "TOUR", img: A("hero-olivia.jpg"),
     artist: "Olivia Dean", avatar: A("hero-olivia.jpg"), art: HD("olivia-stage.jpg"), title: "The Art of Loving Tour",
     stops: [
-      { d: "26", m: "Jun", city: "London", venue: "The O2", near: true },
-      { d: "28", m: "Jun", city: "Manchester", venue: "AO Arena" },
+      // pick: seconds into step 1 at which the fan ticks that date.
+      { d: "26", m: "Jun", city: "London", venue: "The O2", pick: 0.9 },
+      { d: "28", m: "Jun", city: "Manchester", venue: "AO Arena", pick: 1.5 },
       { d: "02", m: "Jul", city: "Paris", venue: "Zénith" },
       { d: "05", m: "Jul", city: "Amsterdam", venue: "Ziggo Dome" },
       { d: "09", m: "Jul", city: "Berlin", venue: "Uber Arena" },
     ],
     number: "+44 7700 900412",
-    toast: ["You’re on the list for London", "Presale code by text, 25 June"],
+    toast: ["You’re on the list for London & Manchester", "Presale codes by text, 25 June"],
   },
   {
     key: "event", word: "EVENT", img: A("hero-presale.jpg"),

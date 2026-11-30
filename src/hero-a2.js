@@ -70,7 +70,7 @@ export function Hero() {
         <span class="hero__line"><span class="hero__lineInner">AND SELL IT OUT.</span></span>
       </h1>
       <div class="hero__ctas">
-        <button class="pill pill--grey" onClick=${() => openModal({ type: "demo" })}>See a demo</button>
+        <button class="pill pill--grey" onClick=${() => openModal({ type: "demo" })}>Get a demo</button>
         <button class="pill pill--grey" onClick=${() => openModal({ type: "signup" })}>Sign up</button>
       </div>
       </div>

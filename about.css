@@ -5,7 +5,7 @@
 /* Type follows the homepage scale: 48 headlines (.h-xl), 14/1.18 body, 10 bold caps labels,
    24 caps names, 20/1.15 statements. */
 .ab-title { }
-.ab-lead { width: 430rem; margin-top: 4rem; font-size: 14rem; line-height: 1.18; }
+.ab-lead { width: 430rem; margin-top: 4rem; font-size: max(17rem, 15px); line-height: 1.2; }
 .ab-links { display: flex; flex-wrap: wrap; gap: 8rem; }
 /* The team intro uses the homepage step-text size. */
 .ab-team .cs-q24 { font-size: 20rem; line-height: 1.15; }
@@ -19,7 +19,7 @@
 .ab-hero__copy { position: relative; z-index: 2; }
 .ab-hero__copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .ab-hero__title { margin-top: 14rem; font-size: 48rem; font-weight: 500; line-height: .9; text-transform: uppercase; }
-.ab-hero__sub { width: 430rem; margin-top: 18rem; font-size: 14rem; line-height: 1.18; }
+.ab-hero__sub { width: 430rem; margin-top: 18rem; font-size: max(17rem, 15px); line-height: 1.2; }
 .ab-hero__cta { display: flex; gap: 10rem; margin-top: 8rem; }
 
 /* ---------- Record wall (the draft's sleeves, one row of four) ---------- */
@@ -28,22 +28,30 @@
 .ab-wall__bar i { display: inline-block; width: 6rem; height: 6rem; margin-right: 8rem; border-radius: 50%; background: var(--purple); vertical-align: 1rem; }
 .ab-wall__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 56rem; max-width: 1320rem; margin: 0 auto; }
 
-.ab-rec { --label: var(--purple); --label-ink: #fff; position: relative; display: block; min-width: 0; isolation: isolate; perspective: 900px; }
+/* Laylo-style sleeves: the brand palette only (purple, light blue, ink, white), clean flat print,
+   the wordmark and its drop as artwork, Die Grotesk caps for cover lines and Saans tags in the corners. */
+.ab-rec { --label: #fff; --label-ink: var(--purple); --vinyl: #171717; position: relative; display: block; min-width: 0; isolation: isolate; perspective: 900px; }
 .ab-rec--0 { --label: #fff; --label-ink: var(--purple); }
+.ab-rec--1 { --label: var(--blue); --label-ink: var(--ink); --vinyl: var(--purple); }
+.ab-rec--2 { --label: var(--purple); --label-ink: #fff; }
+.ab-rec--3 { --label: var(--purple); --label-ink: #fff; --vinyl: #8fc3f2; }
 .ab-rec__art { position: relative; display: block; }
 
 .ab-rec__sleeve {
   position: relative; z-index: 2; display: block; aspect-ratio: 1; overflow: hidden; isolation: isolate; container-type: inline-size;
-  backface-visibility: hidden;
-  box-shadow: 0 2rem 4rem rgba(0, 0, 0, .12), 0 18rem 30rem -14rem rgba(0, 0, 0, .4);
+  backface-visibility: hidden; border-radius: 6rem;
+  box-shadow: 0 2rem 4rem rgba(0, 0, 0, .08), 0 18rem 30rem -16rem rgba(0, 0, 0, .35);
   transition: transform .65s var(--ease), box-shadow .65s var(--ease);
 }
-.ab-rec:hover .ab-rec__sleeve, .ab-rec:focus-visible .ab-rec__sleeve { transform: translateY(-4rem); box-shadow: 0 2rem 4rem rgba(0, 0, 0, .12), 0 30rem 40rem -16rem rgba(0, 0, 0, .5); }
+.ab-rec:hover .ab-rec__sleeve, .ab-rec:focus-visible .ab-rec__sleeve { transform: translateY(-6rem); box-shadow: 0 2rem 4rem rgba(0, 0, 0, .08), 0 30rem 40rem -16rem rgba(0, 0, 0, .45); }
 
 .ab-rec__disc {
   position: absolute; z-index: 1; top: 5%; left: 8%; width: 88%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
-  background: repeating-radial-gradient(circle at center, #161616 0, #161616 1px, #2a2a2a 1.5px, #1a1a1a 2.5px);
-  box-shadow: 4rem 10rem 16rem rgba(0, 0, 0, .25); transition: transform .75s var(--ease);
+  background:
+    radial-gradient(circle closest-side, transparent 0 34%, rgba(0, 0, 0, .3) 34.5% 35.5%, transparent 36% 61%, rgba(0, 0, 0, .25) 61.5% 62.2%, transparent 62.8% 96%, rgba(255, 255, 255, .12) 97% 100%),
+    repeating-radial-gradient(circle at center, rgba(0, 0, 0, .22) 0 1px, rgba(255, 255, 255, .05) 1.5px, transparent 2.5px),
+    var(--vinyl);
+  box-shadow: 4rem 10rem 16rem rgba(0, 0, 0, .2); transition: transform .75s var(--ease);
 }
 .ab-rec__disc::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, transparent 0deg, #ffffff18 45deg, transparent 85deg, transparent 190deg, #ffffff20 225deg, transparent 270deg); }
 .ab-rec__disc > span { position: relative; display: grid; align-content: center; width: 29%; aspect-ratio: 1; border-radius: 50%; background: var(--label); color: var(--label-ink); text-align: center; font-size: 8rem; font-weight: 700; line-height: 1.5; text-transform: uppercase; }
@@ -52,40 +60,54 @@
 
 .ab-rec__lift { position: absolute; right: 5%; bottom: 5%; z-index: 10; width: 30rem; height: 30rem; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--ink); font-size: 16rem; opacity: 0; transition: opacity .2s; }
 .ab-rec:hover .ab-rec__lift, .ab-rec:focus-visible .ab-rec__lift { opacity: 1; }
+.ab-rec--3 .ab-rec__lift { background: var(--ink); color: #fff; }
 
-/* Cover type, sized to the sleeve (cqw): corner labels in bold caps, artwork in Die Grotesk caps. */
-.ab-cover__row { position: absolute; left: 7%; right: 7%; z-index: 4; display: flex; justify-content: space-between; gap: 4cqw; font-size: 3cqw; font-weight: 700; line-height: 1.2; text-transform: uppercase; }
-.ab-cover__row--top { top: 6%; }
-.ab-cover__row--bottom { bottom: 6%; align-items: flex-end; }
+/* Corner tags: Saans caps, like the site's tags. */
+.ab-cover__row { position: absolute; left: 7%; right: 7%; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 4cqw; font-size: 3.2cqw; font-weight: 600; line-height: 1.2; text-transform: uppercase; letter-spacing: .02em; }
+.ab-cover__row--top { top: 6.5%; }
+.ab-cover__row--bottom { bottom: 6.5%; }
+.ab-rec:hover .ab-cover__row--bottom > span:last-child { opacity: 0; }
+.ab-cover__row > span:last-child { transition: opacity .2s; }
+
 .ab-rec--0 .ab-rec__sleeve { background: var(--purple); color: #fff; }
 .ab-rec--1 .ab-rec__sleeve { background: var(--blue); color: var(--ink); }
 .ab-rec--2 .ab-rec__sleeve { background: var(--ink); color: #fff; }
 .ab-rec--3 .ab-rec__sleeve { background: #fff; color: var(--ink); }
 
-/* 01: grooves around a white label with the wordmark. */
-.ab-orbit {
-  position: absolute; top: 15%; left: 15%; width: 70%; height: 70%; border-radius: 50%; display: grid; place-items: center;
-  background: repeating-radial-gradient(circle at center, rgba(255, 255, 255, .35) 0, rgba(255, 255, 255, .35) 1px, transparent 1.5px, transparent 5px);
-}
-.ab-orbit__label { width: 38%; height: 38%; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2cqw; background: #fff; color: var(--purple); }
-.ab-orbit__label img { width: 62%; filter: brightness(.12); }
-.ab-orbit__label small { font-size: 2.2cqw; font-weight: 700; text-transform: uppercase; }
-/* 02-04: the cover line, set like the site's headlines. */
-.ab-cover__founders, .ab-cover__team, .ab-cover__mission { position: absolute; left: 7%; font-weight: 500; line-height: .9; text-transform: uppercase; }
-.ab-cover__founders { top: 22%; font-size: 22cqw; }
-.ab-rec--1 .ab-rec__sleeve::before { content: ""; position: absolute; inset: 52% -20% -40%; border-radius: 50%; border: 1px solid rgba(31, 31, 31, .25); box-shadow: 0 0 0 5cqw rgba(255, 255, 255, .35), 0 0 0 10cqw rgba(255, 255, 255, .2); }
-.ab-cover__team { top: 18%; font-size: 15cqw; }
-.ab-cover__team em { font-style: normal; color: var(--purple); }
-.ab-cover__stamp { position: absolute; right: 7%; top: 58%; width: 26%; aspect-ratio: 1; display: grid; place-content: center; border: 1.5px solid currentColor; border-radius: 50%; text-align: center; transform: rotate(14deg); font-size: 3cqw; font-weight: 700; line-height: 1.2; text-transform: uppercase; }
-.ab-cover__mission { top: 22%; font-size: 22cqw; }
-.ab-cover__drop { position: absolute; right: 9%; bottom: 17%; width: 22%; fill: var(--purple); }
+/* 01 Prologue: the wordmark, oversized and bleeding off the sleeve, with a pill. */
+.ab-cv0__mark { position: absolute; left: -3%; bottom: 17%; width: 106%; height: auto; }
+.ab-cv0__pill { position: absolute; left: 7%; top: 19%; padding: 1.6cqw 3.4cqw; border-radius: 99px; background: #fff; color: var(--purple); font-size: 3.6cqw; font-weight: 600; text-transform: uppercase; }
+
+/* Cover lines, set like the site's headlines. */
+.ab-cv1__title, .ab-cv2__title, .ab-cv3__title { position: absolute; left: 7%; font-weight: 500; line-height: .88; text-transform: uppercase; letter-spacing: -.01em; }
+
+/* 02 Founders: two circles meeting, two role pills. */
+.ab-cv1__title { top: 17%; font-size: 19cqw; }
+.ab-cv1__duo { position: absolute; right: 7%; bottom: 17%; display: flex; }
+.ab-cv1__duo i { width: 24cqw; aspect-ratio: 1; border-radius: 50%; background: var(--purple); }
+.ab-cv1__duo i + i { margin-left: -8cqw; background: var(--ink); mix-blend-mode: multiply; }
+.ab-cv1__tags { position: absolute; left: 7%; bottom: 17%; display: flex; gap: 1.6cqw; }
+.ab-cv1__tags span { padding: 1.4cqw 3cqw; border-radius: 99px; border: 1px solid var(--ink); font-size: 3.2cqw; font-weight: 600; }
+
+/* 03 Band: the crew as a grid of drops. */
+.ab-cv2__title { top: 17%; font-size: 13.5cqw; }
+.ab-cv2__title em { font-style: normal; color: var(--purple); }
+.ab-cv2__crew { position: absolute; right: 7%; bottom: 17%; display: grid; grid-template-columns: repeat(3, 6cqw); gap: 2.4cqw 3cqw; }
+.ab-cv2__d { width: 100%; height: auto; }
+.ab-cv2__d--0 { fill: var(--purple); }
+.ab-cv2__d--1 { fill: var(--blue); }
+.ab-cv2__d--2 { fill: #fff; }
+
+/* 04 Mission: the purple drop. */
+.ab-cv3__title { top: 17%; font-size: 21cqw; }
+.ab-cv3__drop { position: absolute; right: 8%; bottom: 14%; width: 25%; fill: var(--purple); }
 .ab-ic { display: inline-block; width: 1.15em; height: 1.15em; fill: currentColor; vertical-align: -.2em; }
 
 /* Caption under each cover. */
 .ab-rec__caption { position: relative; display: flex; align-items: baseline; gap: 10rem; padding: 18rem 0 0; white-space: nowrap; }
 .ab-rec__n { font-size: 10rem; font-weight: 700; line-height: 1.2; color: #6b6b6b; }
-.ab-rec__title { font-size: 18rem; font-weight: 500; line-height: 1; text-transform: uppercase; }
-.ab-rec__sub { margin-left: auto; font-size: 14rem; line-height: 1.18; color: #6b6b6b; transition: color .3s; }
+.ab-rec__title { font-size: 17rem; font-weight: 500; line-height: 1; text-transform: uppercase; }
+.ab-rec__sub { margin-left: auto; font-size: 14rem; line-height: 1.2; color: #6b6b6b; transition: color .3s; }
 .ab-rec:hover .ab-rec__sub { color: var(--ink); }
 
 /* ---------- Photo band ---------- */
@@ -97,12 +119,12 @@
 
 /* ---------- Prologue (blue) ---------- */
 .ab-story { padding: 110rem 60rem 110rem; background: var(--blue); color: var(--ink); }
-.ab-story__text { width: 480rem; margin: 40rem auto 0; display: flex; flex-direction: column; gap: 14rem; text-align: center; font-size: 14rem; line-height: 1.18; }
+.ab-story__text { width: 480rem; margin: 40rem auto 0; display: flex; flex-direction: column; gap: 14rem; text-align: center; font-size: 14rem; line-height: 1.2; }
 .ab-story__turn { font-weight: 600; }
 .ab-story__bridge { margin-top: 10rem; font-size: 20rem; font-weight: 500; line-height: 1.15; }
-.ab-timeline { display: flex; justify-content: center; gap: 72rem; margin: 56rem auto 0; padding: 0; list-style: none; text-align: center; font-size: 14rem; line-height: 1.18; }
+.ab-timeline { display: flex; justify-content: center; gap: 72rem; margin: 56rem auto 0; padding: 0; list-style: none; text-align: center; font-size: 14rem; line-height: 1.2; }
 .ab-timeline li { display: flex; flex-direction: column; gap: 8rem; }
-.ab-timeline__year { font-size: 36rem; font-weight: 500; line-height: .9; color: var(--purple); }
+.ab-timeline__year { font-size: 36rem; font-weight: 500; line-height: .95; color: var(--purple); }
 
 /* ---------- Founders (white) ---------- */
 .ab-founders { padding: 110rem 60rem 110rem; background: #fff; color: var(--ink); }
@@ -115,14 +137,21 @@
 .ab-person__copy .cs-card__name { margin-top: 14rem; }
 .ab-person__bio { margin-top: 14rem; }
 
-/* ---------- The Band (dark) ---------- */
+/* ---------- The Band (dark): heads of department, 3 × 3 ---------- */
 .ab-team { padding: 110rem 60rem 110rem; background: var(--ink); color: #fff; }
-.ab-team__grid { display: grid; grid-template-columns: repeat(3, 429rem); gap: 16rem; justify-content: center; margin-top: 70rem; }
-.ab-team__intro { display: flex; flex-direction: column; justify-content: flex-start; gap: 32rem; height: 429rem; padding-top: 12rem; border-top: 1px solid rgba(255, 255, 255, .5); }
+.ab-team__intro { display: flex; justify-content: space-between; align-items: flex-start; gap: 60rem; max-width: 1319rem; margin: 70rem auto 0; padding-top: 12rem; border-top: 1px solid rgba(255, 255, 255, .5); }
+.ab-team__intro .cs-q24 { max-width: 520rem; }
 .ab-team__join { display: flex; flex-direction: column; align-items: flex-start; gap: 14rem; }
+.ab-team__grid { display: grid; grid-template-columns: repeat(3, 429rem); gap: 44rem 16rem; justify-content: center; margin-top: 44rem; }
 .ab-member .cs-card__img { width: 429rem; height: 429rem; background: #2a2a2a; }
-.ab-member__bio { display: block; margin-top: 14rem; color: #f1f1f1; opacity: .75; }
-.ab-member__cta { justify-content: flex-start; margin-top: 16rem; padding-bottom: 0; }
+.ab-member .cs-card__img img { filter: grayscale(1) contrast(1.05); transition: transform 1s var(--ease), filter .6s var(--ease); }
+.ab-member:hover .cs-card__img img { filter: none; }
+.ab-member__n { margin-top: 12rem; padding-bottom: 0; color: #9a9a9a; font-size: 10rem; font-weight: 700; }
+.ab-member__n + .cs-card__name { margin-top: 6rem; }
+.ab-member__ph { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14rem; color: #6b6b6b; }
+.ab-member__ph svg { width: 34rem; fill: #3a3a3a; }
+.ab-member__ph small { font-size: 10rem; font-weight: 700; text-transform: uppercase; }
+.ab-member--ph .cs-card__name, .ab-member--ph .cs-card__row { opacity: .45; }
 
 /* ---------- Mission (light blue): the homepage pillars layout (styles.css .pillars) ---------- */
 .ab-mission { padding: 110rem 60rem 110rem; background: var(--blue); color: var(--ink); }
@@ -150,9 +179,9 @@
 
 /* ---------- Mobile: stacked, no pin ---------- */
 @media (max-width: 767px) {
-  .ab-lead, .ab-hero__sub { width: auto; }
+  .ab-lead, .ab-hero__sub { width: auto; font-size: 15rem; }
   .ab-hero__copy { padding: 0 20rem; }
-  .ab-hero__title { font-size: 32rem; }
+  .ab-hero__title { font-size: 26rem; }
   .ab-hero__cta { flex-wrap: wrap; justify-content: center; }
   .ab-wall { padding: 28rem 20rem; }
   .ab-wall__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36rem 28rem; }
@@ -166,14 +195,15 @@
   .ab-mission__pillars { margin-top: 40rem; }
   .ab-story__text { width: auto; }
   .ab-timeline { gap: 24rem; margin-top: 40rem; }
-  .ab-timeline__year { font-size: 28rem; }
+  .ab-timeline__year { font-size: 26rem; }
     .ab-duo { grid-template-columns: 1fr; gap: 50rem; margin-top: 40rem; }
   .ab-person { grid-template-columns: 1fr; }
   .ab-person__img { width: 350rem; height: 350rem; }
   .ab-person__copy { gap: 20rem; }
-  .ab-team__grid { grid-template-columns: 1fr; gap: 44rem; margin-top: 44rem; }
-  .ab-team__intro { height: auto; gap: 28rem; }
-  .ab-member .cs-card__img { width: 350rem; height: 350rem; }
+  .ab-team__intro { flex-direction: column; gap: 28rem; margin-top: 44rem; }
+  .ab-team__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32rem 12rem; margin-top: 36rem; }
+  .ab-member .cs-card__img { width: 100%; height: auto; aspect-ratio: 1; }
+  .ab-member .cs-card__name { font-size: 20rem; }
   .ab-switch .cs-filter__btn, .ab-switch .cs-filter__ind { width: 74rem; }
   .ab-switch .cs-filter__ind { transform: translateX(calc(var(--i) * 78rem)); }
 }

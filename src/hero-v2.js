@@ -90,7 +90,7 @@ export function HeroV2() {
           <span class="hero2__line"><span class="hero2__lineInner"><span class="hero2__accent"><span class="hero2__slot">${WORDS.map((wd) => html`<span key=${wd} class="hero2__word">${wd}</span>`)}</span> DROP</span>.</span></span>
           <span class="hero2__line"><span class="hero2__lineInner">AND SELL IT OUT.</span></span>
         </h1>
-        <button class="pill hero2__cta fA" onClick=${() => openModal({ type: "demo" })}>See a demo</button>
+        <button class="pill hero2__cta fA" onClick=${() => openModal({ type: "demo" })}>Get a demo</button>
         <div class="hero2__reel">
           <div class="hero2__track">
             ${REEL.map((r, i) => html`

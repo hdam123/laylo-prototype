@@ -53,22 +53,25 @@ export const FOUNDERS = {
   ],
 };
 
+// Heads of department: nine people, the two founders first. Entries marked PLACEHOLDER need a real
+// name, role and portrait (drop the photo in assets/about/ and set img); with no img the card shows a
+// blank portrait tile. href is optional (a card without one isn't a link).
+const PH = (role) => ({ name: "Full Name", role, img: null, placeholder: true }); // PLACEHOLDER
 export const TEAM = {
   label: "03 / The Band",
   title: ["A team that knows", "what’s at stake."],
   lead: "The release you’ve spent months on. The first night of a tour. The fans waiting for a link to go live. We build for those moments, and the people behind them.",
-  intro: "Our team brings together experience in music, artist development, software, and growth. Alongside Alec and Saj, meet two of the people helping shape Laylo’s next chapter.",
+  intro: "Our team brings together experience in music, artist development, software, and growth. Meet the people leading it.",
   people: [
-    {
-      name: "Brian Shin", role: "Head of Growth", img: I("brian.webp"),
-      bio: "Brian joined Laylo from Perplexity, where he led growth. At Laylo, his work spans artists, promoters, festivals, and entertainment brands.",
-      href: "https://laylo.com/blog/laylo-hires-perplexitys-brian-shin-to-lead-ai-growth", cta: "Meet Brian",
-    },
-    {
-      name: "Taz Sharp", role: "Director of Artists & Events, EMEA", img: I("taz.webp"),
-      bio: "Based in London, Taz brings experience across artist development, management, and fan communities, including roles at Levellr and Believe.",
-      href: "https://laylo.com/blog/laylo-expands-across-the-uk-europe-with-taz-sharp", cta: "Meet Taz",
-    },
+    { name: "Alec Ellin", role: "Cofounder / CEO", img: I("alec.webp"), href: "https://www.linkedin.com/in/alec-ellin/" },
+    { name: "Sajan “Saj” Sanghvi", role: "Cofounder / CTO", img: I("sajan.webp"), href: "https://www.linkedin.com/in/sajan-sanghvi-77b638a0" },
+    { name: "Brian Shin", role: "Head of Growth", img: I("brian.webp"), href: "https://laylo.com/blog/laylo-hires-perplexitys-brian-shin-to-lead-ai-growth" },
+    { name: "Taz Sharp", role: "Director of Artists & Events, EMEA", img: I("taz.webp"), href: "https://laylo.com/blog/laylo-expands-across-the-uk-europe-with-taz-sharp" },
+    PH("Head of Department"),
+    PH("Head of Department"),
+    PH("Head of Department"),
+    PH("Head of Department"),
+    PH("Head of Department"),
   ],
   join: { text: "Want to help build what comes next?", href: "https://www.ycombinator.com/companies/laylo/jobs", cta: "See open roles" },
 };
