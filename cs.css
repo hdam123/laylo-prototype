@@ -51,7 +51,7 @@
 .cs-filter { position: relative; display: inline-flex; gap: 4rem; padding: 4rem; border-radius: 30rem; background: #fff; }
 .cs-filter__btn {
   position: relative; z-index: 1; width: 76rem; height: 32rem; border-radius: 35rem; color: var(--ink);
-  font-size: 10rem; font-weight: 600; text-transform: uppercase; line-height: normal; transition: color .35s var(--ease), background .35s;
+  font-size: 10rem; font-weight: 700; text-transform: uppercase; line-height: normal; transition: color .35s var(--ease), background .35s;
 }
 .cs-filter__btn:not(.is-active):hover { background: #f2f0ff; }
 .cs-filter__btn.is-active { color: #fff; }
@@ -164,8 +164,7 @@
 .lib-filter { display: inline-flex; gap: 4rem; padding: 4rem; border-radius: 30rem; background: #fff; box-shadow: 0 1rem 2rem rgba(0, 0, 0, .04); }
 .lib-filter__btn {
   height: 34rem; padding: 0 14rem; display: inline-flex; align-items: center; border-radius: 30rem;
-  font-variant-ligatures: none; font-feature-settings: "calt" 0, "dlig" 0; /* Saans otherwise draws (6) as a circled 6 */
-  font-size: 10rem; font-weight: 600; text-transform: uppercase; color: var(--ink); transition: background .3s var(--ease), color .3s var(--ease);
+  font-size: 10rem; font-weight: 700; text-transform: uppercase; color: var(--ink); transition: background .3s var(--ease), color .3s var(--ease);
 }
 .lib-filter__btn:not(.is-active):hover { background: #f2f0ff; }
 .lib-filter__btn.is-active { background: var(--purple); color: #fff; }
@@ -192,7 +191,7 @@
 @keyframes gmenu-in { from { opacity: 0; transform: scale(.96) translateY(-4rem); } }
 .lib-gmenu__opt {
   width: 100%; height: 32rem; padding: 0 12rem; display: flex; align-items: center; border-radius: 10rem;
-  font-size: 10rem; font-weight: 600; text-transform: uppercase; color: var(--ink); white-space: nowrap; transition: background .2s;
+  font-size: 10rem; font-weight: 700; text-transform: uppercase; color: var(--ink); white-space: nowrap; transition: background .2s;
 }
 .lib-gmenu__opt:hover { background: #f2f0ff; }
 .lib-gmenu__opt.is-active { background: var(--purple); color: #fff; }
@@ -229,7 +228,7 @@
   font-size: 7rem; font-weight: 700; line-height: 1.2; text-transform: uppercase;
   transition: transform .6s var(--ease);
 }
-.lib-cover__stamp b { font-size: 18rem; font-weight: 600; line-height: .9; }
+.lib-cover__stamp b { font-size: 17rem; font-weight: 600; line-height: .9; }
 .lib-cover:hover .lib-cover__stamp { transform: rotate(-10deg); }
 
 @media (max-width: 767px) {

@@ -42,8 +42,6 @@ async function boot() {
   await Promise.all([
     document.fonts.load('500 48px "Die"'),
     document.fonts.load('400 14px "Die"'),
-    document.fonts.load('600 10px "Saans"'),
-    document.fonts.load('400 13px "Saans"'),
   ]).catch(() => {});
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.scrollTo(0, 0);

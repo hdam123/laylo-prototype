@@ -1,6 +1,6 @@
 import { html, useRef, useLayoutEffect, gsap, rem, A, DESKTOP, MOBILE } from "./lib.js";
 import { PLATFORM_STEPS, FAN_CARD, FAN_PROFILE, BARS, CAPTURE, AI_AGENTS } from "./content.js";
-import { ChannelScreens } from "./channels.js";
+import { ChannelScreens, CHANNEL_CENTRES } from "./channels.js";
 
 // Positions are Figma px (== rem) inside the 1440-wide frame, taken from Landing Page
 // Section 2A (top part) and storyboard frame 2C (bottom part, offset by +1279).
@@ -75,7 +75,7 @@ const CaptureCards = () => html`
 // and two sales agents either side of the revenue panel.
 const AiFrame = () => html`
   <div class="pf__ai" aria-hidden="true"></div>
-  <span class="pf__aiTag saans">✦ ${AI_AGENTS.tag}</span>
+  <span class="pf__aiTag">✦ ${AI_AGENTS.tag}</span>
   <div class="pf__aiRow">
     ${AI_AGENTS.chips.map((c) => html`<span key=${c} class="pf__aiChip fA">${c}</span>`)}
     <span class="pf__aiTiming fA"><span class="pf__aiDot"></span>${AI_AGENTS.timing}</span>
@@ -103,7 +103,7 @@ function Canvas({ updated }) {
         ${vline(720, 416, 91, "pf-c1")}`}
       <div class=${updated ? "pf__shift" : "pf__noshift"} style=${updated ? { top: SHIFT + "rem" } : undefined}>
       ${updated && html`<${AiFrame} />`}
-      <div class="pf__pill saans">Fan CRM</div>
+      <div class="pf__pill">Fan CRM</div>
       ${updated ? html`
         <div class="pf__card pf__card--rich fA">
           <div class="pf__cardHead">
@@ -131,11 +131,16 @@ function Canvas({ updated }) {
         </div>`}
 
       <!-- Message everyone -->
-      ${vline(720, 860, 91, "pf-c2")}
-      <div class=${"pf__phone" + (updated ? " pf__phone--sm" : "")}>
-        <div class="pf__screen"><img src=${A("phone-screen.webp")} alt="Text message thread with a presale code" /></div>
-      </div>
-      ${updated ? html`<${ChannelScreens} />${vline(720, 1440, 163, "pf-c3")}` : vline(720, 1400, 203, "pf-c3")}
+      ${updated ? html`
+        ${CHANNEL_CENTRES.map((c) => c < 720
+          ? elbow("s2-vec1.svg", c, 860, 720 - c, 91, true, "pf-c2")
+          : elbow("s2-vec1.svg", 720, 860, c - 720, 91, false, "pf-c2"))}
+        <${ChannelScreens} />${vline(720, 1440, 163, "pf-c3")}` : html`
+        ${vline(720, 860, 91, "pf-c2")}
+        <div class="pf__phone">
+          <div class="pf__screen"><img src=${A("phone-screen.webp")} alt="Text message thread with a presale code" /></div>
+        </div>
+        ${vline(720, 1400, 203, "pf-c3")}`}
 
       <!-- Sell out the drop -->
       ${updated ? html`
@@ -245,7 +250,6 @@ export function Platform({ updated = false } = {}) {
           .fromTo(".pf__phone", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "power3.out" }, "toPhone+=0.3")
           // Version A: the other channels fan out from the centre phone.
           .fromTo(".pf__side", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out", stagger: { each: 0.1, from: "center" } }, "toPhone+=0.55")
-          .fromTo(".pf__chLabel--sms", { opacity: 0 }, { opacity: 1, duration: 0.5 }, "toPhone+=0.9")
           .to(track, { x: centerOn(1), duration: 1, ease: "power3.inOut" }, "toPhone+=0.2")
           .to(labels[0], { opacity: 0.2, duration: 0.6 }, "toPhone+=0.2")
           .to(conns[0], { scaleX: 1, duration: 0.5, ease: "power2.out" }, "toPhone+=0.45")
@@ -303,7 +307,7 @@ export function Platform({ updated = false } = {}) {
             <div class="pf__track fB">
               ${PLATFORM_STEPS.map((s, i) => html`
                 ${i > 0 && html`<span class="pf__conn" key=${"c" + i}></span>`}
-                <span class="pf__label" key=${s}>${s}${updated && i > 0 && html`<span class="pf__labelAi saans">✦ AI</span>`}</span>`)}
+                <span class="pf__label" key=${s}>${s}${updated && i > 0 && html`<span class="pf__labelAi">✦ AI</span>`}</span>`)}
             </div>
           </div>
         </div>

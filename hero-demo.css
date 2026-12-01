@@ -122,33 +122,38 @@
   .hd__progress { bottom: 14rem; }
 }
 
-/* Tour: Laylo's multi-date RSVP card (choose dates → enter phone → RSVP). */
+/* Tour: Laylo's multi-date RSVP card. Each date has its own RSVP; the tapped row opens to take a number. */
 .hd__rsvp { background: #0c0c0d; }
 .hd__rsvp .hd__sbar { position: absolute; z-index: 2; width: 100%; }
-.hd__rsvpHero { position: relative; flex: none; height: calc(150 * var(--p)); overflow: hidden; }
+.hd__rsvpHero { position: relative; flex: none; height: calc(130 * var(--p)); overflow: hidden; }
 .hd__rsvpHero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .hd__rsvpHero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35), transparent 35%, rgba(12,12,13,.95)); }
 .hd__rsvpHeroTxt { position: absolute; left: calc(14 * var(--p)); right: calc(14 * var(--p)); bottom: calc(10 * var(--p)); z-index: 1; font-size: calc(14 * var(--p)); font-weight: 500; line-height: 1.05; letter-spacing: -.01em; }
 .hd__rsvpHeroTxt small { display: block; margin-bottom: calc(3 * var(--p)); font-size: calc(7 * var(--p)); font-weight: 500; color: #c9c9cd; }
-.hd__rsvpStep { display: flex; align-items: baseline; gap: calc(6 * var(--p)); margin: calc(8 * var(--p)) calc(14 * var(--p)) calc(7 * var(--p)); font-size: calc(10 * var(--p)); font-weight: 500; }
-.hd__rsvpStep span { padding: calc(1.5 * var(--p)) calc(5 * var(--p)); border-radius: 99px; background: #26262a; font-size: calc(6 * var(--p)); color: #b8b8bc; letter-spacing: .04em; text-transform: uppercase; }
+.hd__rsvpStep { display: flex; align-items: baseline; justify-content: space-between; margin: calc(8 * var(--p)) calc(14 * var(--p)) calc(6 * var(--p)); font-size: calc(10 * var(--p)); font-weight: 500; }
+.hd__rsvpStep small { font-size: calc(6.5 * var(--p)); font-weight: 400; color: #8d8d92; }
 .hd__rsvpList { display: flex; flex-direction: column; margin: 0 calc(14 * var(--p)); border-top: 1px solid #26262a; }
-.hd__rsvpDate { display: flex; align-items: center; gap: calc(8 * var(--p)); padding: calc(6.5 * var(--p)) 0; border-bottom: 1px solid #26262a; }
-.hd__rsvpBox { width: calc(12 * var(--p)); height: calc(12 * var(--p)); flex: none; display: grid; place-items: center; border: 1px solid #5a5a5e; border-radius: calc(3 * var(--p)); color: transparent; transition: background .2s, border-color .2s, color .2s; }
-.hd__rsvpBox svg, .hd__rsvpChip svg { width: 80%; }
-.hd__rsvpDate.is-picked .hd__rsvpBox { background: #fff; border-color: #fff; color: #000; }
+.hd__rsvpDate { border-bottom: 1px solid #26262a; }
+.hd__rsvpRow { display: flex; align-items: center; gap: calc(8 * var(--p)); padding: calc(6 * var(--p)) 0; }
+.hd__rsvpWhen { width: calc(20 * var(--p)); flex: none; display: flex; flex-direction: column; align-items: center; font-size: calc(6 * var(--p)); line-height: 1.1; text-transform: uppercase; color: #8d8d92; }
+.hd__rsvpWhen b { font-size: calc(10 * var(--p)); font-weight: 500; color: #fff; }
 .hd__rsvpCity { flex: 1; display: flex; flex-direction: column; font-size: calc(8 * var(--p)); font-weight: 500; line-height: 1.15; }
 .hd__rsvpCity small { font-size: calc(6.5 * var(--p)); font-weight: 400; color: #8d8d92; }
-.hd__rsvpWhen { font-size: calc(7 * var(--p)); color: #b8b8bc; }
-.hd__rsvpBtn { margin: auto calc(14 * var(--p)) calc(16 * var(--p)); height: calc(28 * var(--p)); flex: none; display: grid; place-items: center; border-radius: 99px; background: #2a2a2d; color: #6b6b6e; font-size: calc(8.5 * var(--p)); font-weight: 500; transition: background .25s, color .25s; }
-.hd__rsvp:has(.hd__rsvpDate.is-picked) .hd__rsvpBtn, .hd__rsvpBtn.is-ready { background: #fff; color: #000; }
-.hd__rsvp .hd__rsvpBtn.is-pressed { background: var(--purple); color: #fff; }
-.hd__rsvpChips { display: flex; flex-wrap: wrap; gap: calc(4 * var(--p)); margin: 0 calc(14 * var(--p)) calc(12 * var(--p)); }
-.hd__rsvpChip { display: inline-flex; align-items: center; gap: calc(3 * var(--p)); padding: calc(3 * var(--p)) calc(7 * var(--p)) calc(3 * var(--p)) calc(4 * var(--p)); border-radius: 99px; background: #fff; color: #000; font-size: calc(7 * var(--p)); font-weight: 500; }
-.hd__rsvpChip svg { width: calc(9 * var(--p)); }
-.hd__rsvpLabel { margin: 0 calc(14 * var(--p)) calc(4 * var(--p)); font-size: calc(6.5 * var(--p)); color: #b8b8bc; }
-.hd__rsvpField { display: flex; align-items: center; gap: calc(7 * var(--p)); height: calc(28 * var(--p)); margin: 0 calc(14 * var(--p)); padding: 0 calc(9 * var(--p)); border: 1px solid #3a3a3d; border-radius: calc(8 * var(--p)); font-size: calc(8.5 * var(--p)); }
-.hd__rsvpCc { padding-right: calc(7 * var(--p)); border-right: 1px solid #3a3a3d; }
-.hd__rsvpNote { margin: calc(8 * var(--p)) calc(14 * var(--p)) 0; font-size: calc(6.5 * var(--p)); line-height: 1.35; color: #8d8d92; }
-.hd__rsvp .hd__rsvpBtn.is-ready { margin: calc(12 * var(--p)) calc(14 * var(--p)) 0; }
+.hd__rsvpPill { flex: none; padding: calc(4 * var(--p)) calc(10 * var(--p)); border-radius: 99px; background: #fff; color: #000; font-size: calc(7 * var(--p)); font-weight: 600; transition: background .25s, color .25s; }
+.hd__rsvp .hd__rsvpPill.is-pressed, .hd__rsvpDate.is-open .hd__rsvpPill { background: #2a2a2d; color: #8d8d92; }
+/* The row's own form: closed until its RSVP is tapped. */
+.hd__rsvpForm { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease, ease); }
+.hd__rsvpForm > div { overflow: hidden; }
+.hd__rsvpDate.is-picked .hd__rsvpForm, .hd__rsvpDate.is-open .hd__rsvpForm { grid-template-rows: 1fr; }
+.hd__rsvpField { display: flex; align-items: center; gap: calc(6 * var(--p)); height: calc(26 * var(--p)); padding: 0 calc(3 * var(--p)) 0 calc(8 * var(--p)); border: 1px solid #3a3a3d; border-radius: calc(8 * var(--p)); font-size: calc(8 * var(--p)); }
+.hd__rsvpField .hd__typed { flex: 1; }
+.hd__rsvpCc { padding-right: calc(6 * var(--p)); border-right: 1px solid #3a3a3d; }
+.hd__rsvpGo { position: relative; flex: none; height: calc(20 * var(--p)); padding: 0 calc(9 * var(--p)); display: grid; place-items: center; border-radius: calc(6 * var(--p)); background: #fff; color: #000; font-size: calc(7 * var(--p)); font-weight: 600; transition: background .25s, color .25s; }
+.hd__rsvpGo > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: calc(2 * var(--p)); transition: opacity .2s; }
+.hd__rsvpGo > span:last-child { opacity: 0; }
+.hd__rsvpGo svg { width: calc(8 * var(--p)); }
+.hd__rsvp .hd__rsvpGo.is-pressed { background: var(--purple); color: #fff; }
+.hd__rsvpGo.is-pressed > span:first-child { opacity: 0; }
+.hd__rsvpGo.is-pressed > span:last-child { opacity: 1; }
+.hd__rsvpNote { margin: calc(5 * var(--p)) 0 calc(8 * var(--p)); font-size: calc(6 * var(--p)); line-height: 1.35; color: #8d8d92; }
 .hd__rsvpBy { margin: auto 0 calc(14 * var(--p)); text-align: center; font-size: calc(6 * var(--p)); color: #6b6b6e; }

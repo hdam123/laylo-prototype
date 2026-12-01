@@ -1,5 +1,28 @@
 import { html, useRef, useLayoutEffect, A, scrollToSection, scrollToY, useModal } from "./lib.js";
-import { NAV_LINKS } from "./content.js";
+import { NAV_LINKS, TOOL_GROUPS } from "./content.js";
+
+// Platform dropdown: the three tool groups (Capture / Convert / AI Agents) as columns. Opens on hover
+// or keyboard focus; each tool opens its details panel, the same one the tools section uses.
+function PlatformMenu() {
+  const openModal = useModal();
+  return html`
+    <div class="navmenu">
+      <div class="navmenu__panel">
+        ${TOOL_GROUPS.map((g) => html`
+          <div key=${g.label} class="navmenu__col">
+            <div class="navmenu__head"><span class="fB">${g.label}</span><small>${g.intro}</small></div>
+            <ul>
+              ${g.tools.map((t) => html`
+                <li key=${t.name}>
+                  <button class="navmenu__tool" onClick=${() => openModal({ type: "tool", tool: t, group: g.label })}>
+                    <span class="navmenu__icon" aria-hidden="true" style=${{ "--icon": `url("${t.icon}")` }}></span>${t.name}
+                  </button>
+                </li>`)}
+            </ul>
+          </div>`)}
+      </div>
+    </div>`;
+}
 
 // Shared nav row: used fixed at the top of the page and again inside the footer.
 export function NavRow({ showLogo = true }) {
@@ -13,7 +36,12 @@ export function NavRow({ showLogo = true }) {
   return html`
     <div class="navrow">
       <nav class="navrow__links fA" aria-label="Main">
-        ${NAV_LINKS.map((l) => html`<a key=${l.label} href=${"#" + l.target} onClick=${(e) => go(e, l.target)}>${l.label}</a>`)}
+        ${NAV_LINKS.map((l) => l.menu
+          ? html`<div key=${l.label} class="navrow__item">
+              <a href=${"#" + l.target} aria-haspopup="true" onClick=${(e) => go(e, l.target)}>${l.label}<svg class="navrow__caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg></a>
+              <${PlatformMenu} />
+            </div>`
+          : html`<a key=${l.label} href=${"#" + l.target} onClick=${(e) => go(e, l.target)}>${l.label}</a>`)}
       </nav>
       ${showLogo && html`
         <a class="navrow__logo" href=${home ? "#top" : "./index.html"} aria-label="Laylo home" onClick=${(e) => { if (home) { e.preventDefault(); scrollToY(0); } }}>

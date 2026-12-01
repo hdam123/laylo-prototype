@@ -17,48 +17,42 @@ const Check = () => html`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx=
 const Spotify = () => html`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1ed760" /><path d="M6.6 9.4c3.7-1.1 7.7-.7 10.9 1.1M7.1 12.5c3-.9 6.3-.6 9 .9M7.7 15.3c2.4-.7 4.9-.5 7 .7" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round" /></svg>`;
 
 // ---------- Fan-facing screens (inside the phone) ----------
-// Tour: Laylo's multi-date RSVP card, in the product's two steps. Step 1: the fan picks the dates
-// they want (two get ticked) and continues. Step 2: the picked dates carry over, the fan enters a
-// phone number and RSVPs. Terms and other fine print are left out.
+// Tour: Laylo's multi-date RSVP card as the product works (client feedback). Every date has its own
+// RSVP button; tapping it opens the phone field inside that date's row. Step 1: the fan taps RSVP on
+// London and the row opens. Step 2: they type their number and confirm in the row. Fine print left out.
 const Tick = () => html`<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>`;
-function RsvpHead({ c, n }) {
-  return html`
-    <div class="hd__rsvpHero">
-      <img src=${c.art} alt="" />
-      <div class="hd__rsvpHeroTxt"><small>${c.artist}</small>${c.title}</div>
-    </div>
-    <div class="hd__rsvpStep"><span>${n} of 2</span>${n === 1 ? "Choose your dates" : "Get notified"}</div>`;
-}
 function TourPage({ c, step }) {
-  const picked = c.stops.filter((s) => s.pick);
-  if (step === 0) return html`
-    <div class="hd__layer hd__rsvp">
-      <${Sbar} dark />
-      <${RsvpHead} c=${c} n=${1} />
-      <div class="hd__rsvpList">
-        ${c.stops.map((s) => html`
-          <div key=${s.city} class=${"hd__rsvpDate" + (s.pick ? " hd-pick" : "")} data-at=${s.pick ? s.pick : undefined}>
-            <span class="hd__rsvpBox"><${Tick} /></span>
-            <span class="hd__rsvpCity">${s.city}<small>${s.venue}</small></span>
-            <span class="hd__rsvpWhen">${s.d} ${s.m}</span>
-          </div>`)}
-      </div>
-      <span class="hd__rsvpBtn hd-press" data-at="2.3">Continue · ${picked.length} dates</span>
-    </div>`;
   return html`
     <div class="hd__layer hd__rsvp">
       <${Sbar} dark />
-      <${RsvpHead} c=${c} n=${2} />
-      <div class="hd__rsvpChips">
-        ${picked.map((s) => html`<span key=${s.city} class="hd__rsvpChip"><${Tick} />${s.city} · ${s.d} ${s.m}</span>`)}
+      <div class="hd__rsvpHero">
+        <img src=${c.art} alt="" />
+        <div class="hd__rsvpHeroTxt"><small>${c.artist}</small>${c.title}</div>
       </div>
-      <div class="hd__rsvpLabel">Phone number</div>
-      <div class="hd__rsvpField">
-        <span class="hd__rsvpCc">🇬🇧 +44</span>
-        <${Typed} text=${c.number.replace(/^\+44\s*/, "")} ph="7700 000000" t=${0.4} />
+      <div class="hd__rsvpStep">Tour dates<small>RSVP for presale access</small></div>
+      <div class="hd__rsvpList">
+        ${c.stops.map((s) => {
+          const open = s.open && step === 1;
+          const cls = "hd__rsvpDate" + (open ? " is-open" : "") + (s.open && step === 0 ? " hd-pick" : "");
+          return html`
+          <div key=${s.city} class=${cls} data-at=${s.open && step === 0 ? 1.85 : undefined}>
+            <div class="hd__rsvpRow">
+              <span class="hd__rsvpWhen"><b>${s.d}</b>${s.m}</span>
+              <span class="hd__rsvpCity">${s.city}<small>${s.venue}</small></span>
+              <span class=${"hd__rsvpPill" + (s.open && step === 0 ? " hd-press" : "")} data-at=${s.open && step === 0 ? 1.5 : undefined}>RSVP</span>
+            </div>
+            ${s.open && html`
+              <div class="hd__rsvpForm"><div>
+                <div class="hd__rsvpField">
+                  <span class="hd__rsvpCc">🇬🇧 +44</span>
+                  ${step === 1 ? html`<${Typed} text=${c.number.replace(/^\+44\s*/, "")} ph="7700 000000" t=${0.3} />` : html`<span class="hd__typed"><i>7700 000000</i></span>`}
+                  <span class=${"hd__rsvpGo" + (step === 1 ? " hd-press" : "")} data-at=${step === 1 ? 1.3 : undefined}><span>RSVP</span><span><${Tick} />You're in</span></span>
+                </div>
+                <p class="hd__rsvpNote">Get a text with your presale code before tickets go on sale.</p>
+              </div></div>`}
+          </div>`;
+        })}
       </div>
-      <p class="hd__rsvpNote">Get a text with your presale code before tickets go on sale.</p>
-      <span class="hd__rsvpBtn is-ready hd-press" data-at="1.6">RSVP</span>
       <div class="hd__rsvpBy">Powered by Laylo</div>
     </div>`;
 }

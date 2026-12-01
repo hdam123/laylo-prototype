@@ -36,7 +36,7 @@ function useEntrance(root) {
 }
 
 const Tag = ({ children, tone = "dark", href, onClick }) => {
-  const cls = `outline-pill saans cs-tag cs-tag--${tone}`;
+  const cls = `outline-pill cs-tag cs-tag--${tone}`;
   return href
     ? html`<a class=${cls} href=${href} target="_blank" rel="noopener">${children}</a>`
     : html`<button class=${cls} onClick=${onClick}>${children}</button>`;
@@ -57,7 +57,7 @@ function Filter({ active, onPick, genre, onGenre, floating = false }) {
     <div class="lib-filterbar">
       <div class=${"lib-filter" + (floating ? " lib-filter--float" : "")} role="tablist" aria-label="Filter case studies">
         ${FILTERS.map((f) => html`
-          <button key=${f.key} role="tab" aria-selected=${f.key === active} class=${"lib-filter__btn saans" + (f.key === active ? " is-active" : "")}
+          <button key=${f.key} role="tab" aria-selected=${f.key === active} class=${"lib-filter__btn" + (f.key === active ? " is-active" : "")}
             onClick=${() => onPick(f.key)}>${f.label}</button>`)}
       </div>
       <${GenreMenu} genre=${genre} onPick=${onGenre} floating=${floating} />
@@ -82,14 +82,14 @@ function GenreMenu({ genre, onPick, floating }) {
   const set = genre !== "any";
   return html`
     <div ref=${ref} class=${"lib-gmenu" + (floating ? " lib-filter--float lib-gmenu--up" : "") + (open ? " is-open" : "")}>
-      <button class=${"lib-filter__btn lib-gmenu__btn saans" + (set ? " is-active" : "")} aria-haspopup="listbox" aria-expanded=${open}
+      <button class=${"lib-filter__btn lib-gmenu__btn" + (set ? " is-active" : "")} aria-haspopup="listbox" aria-expanded=${open}
         onClick=${() => setOpen(!open)}>
         ${set ? GENRE_LABEL[genre] : "Genre"}<span class="lib-gmenu__chev" aria-hidden="true"></span>
       </button>
       <ul class="lib-gmenu__list" role="listbox" aria-label="Genre" hidden=${!open}>
         ${GENRE_FILTERS.map((g) => html`
           <li key=${g.key}>
-            <button role="option" aria-selected=${g.key === genre} class=${"lib-gmenu__opt saans" + (g.key === genre ? " is-active" : "")}
+            <button role="option" aria-selected=${g.key === genre} class=${"lib-gmenu__opt" + (g.key === genre ? " is-active" : "")}
               onClick=${() => { onPick(g.key); setOpen(false); }}>${g.label}</button>
           </li>`)}
       </ul>
@@ -162,9 +162,9 @@ function Library({ active, onPick, genre, onGenre }) {
         ? html`<div class="lib__grid">${items.map((c, i) => html`<${Cover} key=${c.name} c=${c} i=${i} />`)}</div>`
         : html`<div class="lib__empty">
             <p class="fA">No drops here yet. Try another genre or drop type.</p>
-            <button class="outline-pill saans cs-tag cs-tag--dark" onClick=${() => { onGenre("any"); onPick("all"); }}>See all drops</button>
+            <button class="outline-pill cs-tag cs-tag--dark" onClick=${() => { onGenre("any"); onPick("all"); }}>See all drops</button>
           </div>`}
-      ${active === "featured" && genre === "any" && html`<div class="lib__more"><button class="outline-pill saans cs-tag cs-tag--dark" onClick=${() => onPick("all")}>See all ${LIBRARY.length} drops</button></div>`}
+      ${active === "featured" && genre === "any" && html`<div class="lib__more"><button class="outline-pill cs-tag cs-tag--dark" onClick=${() => onPick("all")}>See all ${LIBRARY.length} drops</button></div>`}
     </section>`;
 }
 
@@ -241,7 +241,6 @@ async function boot() {
   await Promise.all([
     document.fonts.load('500 48px "Die"'),
     document.fonts.load('400 14px "Die"'),
-    document.fonts.load('600 10px "Saans"'),
   ]).catch(() => {});
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.scrollTo(0, 0);

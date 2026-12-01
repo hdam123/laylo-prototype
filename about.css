@@ -29,7 +29,7 @@
 .ab-wall__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 56rem; max-width: 1320rem; margin: 0 auto; }
 
 /* Laylo-style sleeves: the brand palette only (purple, light blue, ink, white), clean flat print,
-   the wordmark and its drop as artwork, Die Grotesk caps for cover lines and Saans tags in the corners. */
+   the wordmark and its drop as artwork, Die Grotesk caps for cover lines and bold caps tags in the corners. */
 .ab-rec { --label: #fff; --label-ink: var(--purple); --vinyl: #171717; position: relative; display: block; min-width: 0; isolation: isolate; perspective: 900px; }
 .ab-rec--0 { --label: #fff; --label-ink: var(--purple); }
 .ab-rec--1 { --label: var(--blue); --label-ink: var(--ink); --vinyl: var(--purple); }
@@ -62,8 +62,8 @@
 .ab-rec:hover .ab-rec__lift, .ab-rec:focus-visible .ab-rec__lift { opacity: 1; }
 .ab-rec--3 .ab-rec__lift { background: var(--ink); color: #fff; }
 
-/* Corner tags: Saans caps, like the site's tags. */
-.ab-cover__row { position: absolute; left: 7%; right: 7%; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 4cqw; font-size: 3.2cqw; font-weight: 600; line-height: 1.2; text-transform: uppercase; letter-spacing: .02em; }
+/* Corner tags: bold caps, like the site's labels. */
+.ab-cover__row { position: absolute; left: 7%; right: 7%; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 4cqw; font-size: 3.2cqw; font-weight: 700; line-height: 1.2; text-transform: uppercase; letter-spacing: .02em; }
 .ab-cover__row--top { top: 6.5%; }
 .ab-cover__row--bottom { bottom: 6.5%; }
 .ab-rec:hover .ab-cover__row--bottom > span:last-child { opacity: 0; }
@@ -120,7 +120,7 @@
 /* ---------- Prologue (blue) ---------- */
 .ab-story { padding: 110rem 60rem 110rem; background: var(--blue); color: var(--ink); }
 .ab-story__text { width: 480rem; margin: 40rem auto 0; display: flex; flex-direction: column; gap: 14rem; text-align: center; font-size: 14rem; line-height: 1.2; }
-.ab-story__turn { font-weight: 600; }
+.ab-story__turn { font-weight: 500; }
 .ab-story__bridge { margin-top: 10rem; font-size: 20rem; font-weight: 500; line-height: 1.15; }
 .ab-timeline { display: flex; justify-content: center; gap: 72rem; margin: 56rem auto 0; padding: 0; list-style: none; text-align: center; font-size: 14rem; line-height: 1.2; }
 .ab-timeline li { display: flex; flex-direction: column; gap: 8rem; }

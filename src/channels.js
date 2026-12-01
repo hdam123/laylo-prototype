@@ -80,7 +80,7 @@ function RCS() {
         </div>
         <div class="ch__chips"><span>Show dates</span><span>Merch</span></div>
       </div>
-      <div class="ch__input">RCS message</div>
+      <div class="ch__input">Text message</div>
     </div>`;
 }
 
@@ -108,21 +108,22 @@ function WhatsApp() {
     </div>`;
 }
 
-// x = screen's left edge in canvas px; the centre SMS screen sits at 618.12. Centres are 207 apart
-// (about 24 px between phones once scaled to .9).
+// SMS and RCS are one "Text" channel (client feedback), shown with the RCS screen. Four phones,
+// centred on the frame's centre line (x = 720), centres 207 apart (about 24 px between phones at .9 scale).
+const SCREEN_W = 203.76;
+export const CHANNEL_CENTRES = [409.5, 616.5, 823.5, 1030.5];
 const SIDES = [
-  { x: 204.12, label: "Email", el: Email },
-  { x: 411.12, label: "Instagram DM", el: InstagramDM },
-  { x: 825.12, label: "RCS", el: RCS },
-  { x: 1032.12, label: "WhatsApp", el: WhatsApp },
+  { label: "Text", el: RCS },
+  { label: "Email", el: Email },
+  { label: "Instagram DM", el: InstagramDM },
+  { label: "WhatsApp", el: WhatsApp },
 ];
 
 export function ChannelScreens() {
   return html`
-    ${SIDES.map(({ x, label, el: Screen }) => html`
-      <div key=${label} class="pf__side nhg" style=${{ left: x + "rem", top: "953.03rem" }}>
+    ${SIDES.map(({ label, el: Screen }, i) => html`
+      <div key=${label} class="pf__side nhg" style=${{ left: CHANNEL_CENTRES[i] - SCREEN_W / 2 + "rem", top: "953.03rem" }}>
         <div class="pf__sideScreen"><${Screen} /></div>
         <span class="pf__chLabel fB">${label}</span>
-      </div>`)}
-    <span class="pf__chLabel pf__chLabel--sms fB" style=${{ left: "618.12rem", top: "953.03rem" }}>SMS</span>`;
+      </div>`)}`;
 }

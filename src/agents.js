@@ -129,7 +129,7 @@ export function Agents() {
             <span class="mask"><span class="ag__titleInner">better than the last.</span></span>
           </h2>
           <p class="ag__sub fB">Let Agents handle the busywork.</p>
-          <div class="ag__tabs saans" role="tablist" aria-label="Audience">
+          <div class="ag__tabs" role="tablist" aria-label="Audience">
             <span class="ag__ind" ref=${ind}></span>
             ${AUDIENCES.map((a) => html`
               <button key=${a} role="tab" aria-selected=${a === aud} class=${"ag__tab" + (a === aud ? " is-active" : "")} data-aud=${a} onClick=${() => setAud(a)}>${a}</button>`)}

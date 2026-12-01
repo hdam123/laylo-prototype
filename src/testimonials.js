@@ -11,8 +11,8 @@ function Card({ t, peek }) {
       <div class="tm__img"><img src=${t.img} alt="" style=${imgStyle(t.crop)} loading="lazy" /></div>
       <div class="tm__text">
         <div>
-          <div class="tm__stat saans">${t.stat}</div>
-          <div class="tm__label saans">${t.label}</div>
+          <div class="tm__stat">${t.stat}</div>
+          <div class="tm__label">${t.label}</div>
         </div>
         <div>
           <p class="tm__quote fA">${t.quote}</p>

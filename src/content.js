@@ -2,12 +2,26 @@
 import { A } from "./lib.js";
 
 export const NAV_LINKS = [
-  { label: "Platform", target: "platform" },
+  { label: "Platform", target: "platform", menu: true },
   { label: "Why Laylo", target: "why" },
   { label: "Solutions", target: "solutions" },
   { label: "Greatest Hits", target: "greatest-hits" },
   { label: "Resources", target: "tools" },
 ];
+
+// Footer link columns. "#id" scrolls to a homepage section; "./x.html" is a page; "#" is a PLACEHOLDER
+// for a page the prototype doesn't have yet.
+export const FOOTER = {
+  tagline: "The drop marketing platform for artists, live events, festivals and creators.",
+  cols: [
+    { title: "Platform", links: [["Capture", "#tools"], ["Convert", "#tools"], ["AI Agents", "#tools"], ["Integrations", "#platform"], ["Pricing", "#"]] },
+    { title: "Solutions", links: [["Artists", "#solutions"], ["Live events", "#solutions"], ["Festivals", "#solutions"], ["Creators", "#solutions"], ["Brands", "#solutions"]] },
+    { title: "Resources", links: [["Case studies", "./case-studies.html"], ["Greatest hits", "#greatest-hits"], ["Blog", "#"], ["Help center", "#"], ["Developers", "#"]] },
+    { title: "Company", links: [["About", "./about.html"], ["Careers", "#"], ["Press", "#"], ["Contact", "#"]] },
+  ],
+  social: [["Instagram", "https://www.instagram.com/laylo"], ["TikTok", "https://www.tiktok.com/@laylo"], ["LinkedIn", "https://www.linkedin.com/company/laylo"], ["X", "https://x.com/laylo"]], // PLACEHOLDER handles
+  legal: [["Privacy", "#"], ["Terms", "#"], ["Cookie settings", "#"]],
+};
 
 // Hero: the word after "RUN THE PERFECT" cycles; each word has its own left image.
 export const HERO_WORDS = [
@@ -173,8 +187,8 @@ export const TOOL_GROUPS = [
     label: "Convert",
     intro: "Reach them where they already are.", // PLACEHOLDER copy
     tools: [
-      { icon: T("chat"), name: "SMS", body: "Send SMS messages and drop notifications directly to fans from a custom phone number.", cta: "Light up your line", action: "start" },
-      { icon: T("sms"), name: "Branded RCS", body: "Transform messages into a branded fan experience. The next generation of SMS, with verified branding.", cta: "Own your branding", action: "start" },
+      // SMS and RCS are one "Text" channel (client feedback).
+      { icon: T("sms"), name: "Text", body: "Text drop notifications straight to fans from a custom number, upgraded to branded RCS with your verified name and rich cards wherever it's supported.", cta: "Light up your line", action: "start" },
       { icon: T("mail"), name: "Email", body: "Schedule and send automated emails to keep fans engaged.", cta: "Learn more", action: "learn" },
       { icon: T("phone_iphone"), name: "Custom number", body: "Message fans from a unique, dedicated phone number that they can save to contacts.", cta: "Get your number", action: "start" },
       { icon: T("voicemail"), name: "Voicemail", body: "Let fans call in, leave messages, hear from you, and join your list, all through voicemail.", cta: "Learn more", action: "learn" },
@@ -214,15 +228,15 @@ export const HERO_CASES = [
     key: "tour", word: "TOUR", img: A("hero-olivia.jpg"),
     artist: "Olivia Dean", avatar: A("hero-olivia.jpg"), art: HD("olivia-stage.jpg"), title: "The Art of Loving Tour",
     stops: [
-      // pick: seconds into step 1 at which the fan ticks that date.
-      { d: "26", m: "Jun", city: "London", venue: "The O2", pick: 0.9 },
-      { d: "28", m: "Jun", city: "Manchester", venue: "AO Arena", pick: 1.5 },
+      // open: the date the fan RSVPs to; its row opens to take their number.
+      { d: "26", m: "Jun", city: "London", venue: "The O2", open: true },
+      { d: "28", m: "Jun", city: "Manchester", venue: "AO Arena" },
       { d: "02", m: "Jul", city: "Paris", venue: "Zénith" },
       { d: "05", m: "Jul", city: "Amsterdam", venue: "Ziggo Dome" },
       { d: "09", m: "Jul", city: "Berlin", venue: "Uber Arena" },
     ],
     number: "+44 7700 900412",
-    toast: ["You’re on the list for London & Manchester", "Presale codes by text, 25 June"],
+    toast: ["You’re on the list for London", "Presale code by text, 25 June"],
   },
   {
     key: "event", word: "EVENT", img: A("hero-presale.jpg"),

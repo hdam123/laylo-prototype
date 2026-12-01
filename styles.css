@@ -8,8 +8,6 @@
   font-weight: 100 900;
   font-display: block;
 }
-@font-face { font-family: "Saans"; src: url("./fonts/Saans-TRIAL-Regular.otf") format("opentype"); font-weight: 400; font-display: block; }
-@font-face { font-family: "Saans"; src: url("./fonts/Saans-TRIAL-SemiBold.otf") format("opentype"); font-weight: 600; font-display: block; }
 /* Neue Haas Grotesk: only for the iMessage UI on the hero phone screens (Figma uses it there). */
 @font-face { font-family: "NHG"; src: url("./fonts/NHaasGroteskTXPro-55Rg.ttf") format("truetype"); font-weight: 400; }
 @font-face { font-family: "NHG"; src: url("./fonts/NHaasGroteskTXPro-65Md.ttf") format("truetype"); font-weight: 500; }
@@ -51,7 +49,6 @@ ul { list-style: none; }
 .fB { font-family: "Die", sans-serif; font-variation-settings: "opsz" 18; }
 .fC { font-family: "Die", sans-serif; font-variation-settings: "opsz" 30; }
 .fD { font-family: "Die", sans-serif; font-variation-settings: "opsz" 42; }
-.saans { font-family: "Saans", "Helvetica Neue", sans-serif; font-variation-settings: normal; }
 
 .h-xl { font-size: 48rem; font-weight: 500; line-height: 0.9; text-transform: uppercase; text-align: center; letter-spacing: 0; }
 .mask { display: block; overflow: hidden; padding-bottom: 0.04em; margin-bottom: -0.04em; }
@@ -75,7 +72,7 @@ ul { list-style: none; }
 .pill--purple:hover { background: #5246f0; }
 .outline-pill {
   display: inline-flex; padding: 10rem 20rem; border: 1.13rem solid currentColor; border-radius: 35rem;
-  font-size: 10rem; font-weight: 600; text-transform: uppercase; line-height: normal; white-space: nowrap;
+  font-size: 10rem; font-weight: 700; text-transform: uppercase; line-height: normal; white-space: nowrap;
   transition: background .3s var(--ease), color .3s var(--ease);
 }
 
@@ -88,6 +85,22 @@ ul { list-style: none; }
   transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease);
 }
 .navrow__links a:hover::after { transform: scaleX(1); transform-origin: left; }
+/* Platform dropdown (nav.js PlatformMenu): a white panel under the link, open on hover or focus. */
+.navrow__item { position: relative; }
+.navrow__item > a { display: inline-flex; align-items: center; gap: 5rem; }
+.navrow__caret { width: max(8rem, 8px); height: max(5rem, 5px); fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .3s var(--ease); }
+.navrow__item:hover .navrow__caret, .navrow__item:focus-within .navrow__caret { transform: rotate(180deg); }
+.navmenu { position: absolute; left: -24rem; top: 100%; padding-top: 22rem; opacity: 0; visibility: hidden; transform: translateY(-6rem); transition: opacity .25s, transform .35s var(--ease), visibility 0s .35s; }
+.navrow__item:hover .navmenu, .navrow__item:focus-within .navmenu { opacity: 1; visibility: visible; transform: none; transition: opacity .25s, transform .35s var(--ease); }
+.navmenu__panel { display: grid; grid-template-columns: repeat(3, 200rem); gap: 28rem; padding: 26rem 28rem 22rem; border-radius: 16rem; background: #fff; color: var(--ink); box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 24rem 60rem -12rem rgba(0, 0, 0, .35); }
+.navmenu__head { display: flex; flex-direction: column; gap: 4rem; padding-bottom: 12rem; margin-bottom: 8rem; border-bottom: 1px solid #ececec; }
+.navmenu__head span { font-size: max(14rem, 14px); font-weight: 500; text-transform: uppercase; }
+.navmenu__head small { font-size: max(12rem, 12px); color: #6b6b6b; }
+.navmenu ul { margin: 0; padding: 0; list-style: none; }
+.navmenu__tool { display: flex; align-items: center; gap: 10rem; width: 100%; padding: 6rem 8rem; margin: 0 -8rem; border-radius: 8rem; font-size: max(13rem, 13px); font-weight: 500; text-align: left; transition: background .2s; }
+.navmenu__tool:hover, .navmenu__tool:focus-visible { background: #f2f1ff; }
+.navmenu__icon { width: 16rem; height: 16rem; flex: none; background: var(--purple); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.navrow__links .navmenu a::after { display: none; }
 .navrow__logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .navrow__logo img { width: 86.34rem; height: 23rem; }
 .navrow__actions { position: absolute; right: 60rem; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 12rem; font-size: max(12rem, 12px); font-weight: 500; }
@@ -240,7 +253,7 @@ ul { list-style: none; }
   font-size: 24rem; font-weight: 500; line-height: 0.9; text-transform: uppercase; white-space: nowrap; color: #000;
 }
 .pf__label { display: inline-flex; align-items: center; gap: 8rem; }
-.pf__labelAi { padding: 4rem 7rem; border-radius: 20rem; background: var(--purple); color: #fff; font-size: 10rem; font-weight: 600; letter-spacing: .06em; line-height: 1; }
+.pf__labelAi { padding: 4rem 7rem; border-radius: 20rem; background: var(--purple); color: #fff; font-size: 10rem; font-weight: 700; letter-spacing: .06em; line-height: 1; }
 .pf__conn { display: block; width: 40rem; height: 1px; background: linear-gradient(to left, rgba(0, 0, 0, .2), rgba(102, 102, 102, .04)); }
 /* Diagram window: starts under the step label and fades content out as it passes upward. */
 .pf__window {
@@ -318,7 +331,7 @@ ul { list-style: none; }
 }
 .pf__aiTag {
   left: 204rem; top: 902rem; z-index: 3; padding: 6rem 12rem; border-radius: 20rem; background: var(--purple); color: #fff;
-  font-size: 10rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  font-size: 10rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
 }
 .pf__aiChip { padding: 5rem 10rem; border: 1rem solid rgba(103, 93, 255, .4); border-radius: 20rem; background: #fff; color: #4a40e0; font-size: 12rem; font-weight: 500; }
 /* Under the Reach phones (their labels end near y 1381; the line to Sell starts at 1440). */
@@ -347,7 +360,7 @@ ul { list-style: none; }
 .pf__pill {
   left: 720rem; top: 512rem; transform-origin: center; translate: -50% 0; z-index: 3;
   padding: 10rem 20rem; border: 1.13rem solid #000; border-radius: 35rem; background: #fff;
-  font-size: 10rem; font-weight: 600; line-height: normal; text-transform: uppercase; white-space: nowrap; color: #000;
+  font-size: 10rem; font-weight: 700; line-height: normal; text-transform: uppercase; white-space: nowrap; color: #000;
 }
 .pf__card { left: 566rem; top: 559rem; width: 308rem; height: 308rem; padding: 29rem 20rem 0; border-radius: 20rem; background: #f5f5f5; z-index: 2; color: #000; }
 .pf__cardName { font-size: 24rem; font-weight: 500; line-height: 0.9; text-transform: uppercase; }
@@ -493,7 +506,7 @@ ul { list-style: none; }
 .ag__ind { position: absolute; left: 0; top: 4rem; height: 31rem; width: 104.26rem; border-radius: 35rem; background: var(--purple); z-index: 1; }
 .ag__tab {
   position: relative; height: 31rem; width: 104.26rem; padding: 0 10rem; border-radius: 35rem; background: #fff; color: var(--ink);
-  font-size: 10rem; font-weight: 600; text-transform: uppercase; line-height: normal; transition: color .35s var(--ease), background .35s;
+  font-size: 10rem; font-weight: 700; text-transform: uppercase; line-height: normal; transition: color .35s var(--ease), background .35s;
 }
 .ag__tab:nth-of-type(2) { width: 102rem; } /* PROMOTERS is the widest label */
 .ag__tab span, .ag__tab { z-index: 0; }
@@ -606,16 +619,27 @@ ul { list-style: none; }
 .tm__card:hover .tm__img img { transform: scale(1.05); }
 .tm__text { width: 207rem; height: 429rem; display: flex; flex-direction: column; justify-content: space-between; }
 .tm__stat { font-size: 64rem; font-weight: 600; line-height: .9; color: var(--purple); padding-top: 2rem; }
-.tm__label { margin-top: 20rem; font-size: 12rem; line-height: 0.8; text-transform: uppercase; }
+.tm__label { margin-top: 20rem; font-size: 10rem; font-weight: 700; line-height: 1.2; text-transform: uppercase; }
 .tm__quote { font-size: 14rem; line-height: 1.2; color: #f1f1f1; }
 .tm__who { margin-top: 8rem; font-size: 10rem; font-weight: 700; line-height: 1.2; text-transform: uppercase; color: #f1f1f1; }
 
 /* ---------- Footer ---------- */
-.ft { position: relative; height: 515rem; background: var(--purple); color: #fff; overflow: hidden; }
-.ft__nav { position: relative; max-width: 1440rem; margin: 0 auto; }
-.ft__nav .navrow { margin-top: 8rem; }
-.ft__nav .pill:hover { background: #fff; }
-.ft__mark { position: absolute; left: 50%; bottom: 60.37rem; width: 1320rem; height: 351.63rem; transform: translateX(-50%); overflow: hidden; cursor: default; }
+.ft { position: relative; display: flex; flex-direction: column; padding: 80rem 60rem 28rem; background: var(--purple); color: #fff; overflow: hidden; }
+.ft__top { display: grid; grid-template-columns: 1fr repeat(4, auto); gap: 64rem; max-width: 1320rem; width: 100%; margin: 0 auto 72rem; }
+.ft__intro { display: flex; flex-direction: column; gap: 24rem; max-width: 380rem; }
+.ft__tagline { margin: 0; font-size: 24rem; font-weight: 500; line-height: .95; text-transform: uppercase; }
+.ft__ctas { display: flex; gap: 10rem; }
+.pill--white { background: #fff; color: var(--ink); }
+.pill--line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6); }
+.pill--line:hover { background: rgba(255, 255, 255, .12); }
+.ft__col { display: flex; flex-direction: column; align-items: flex-start; gap: 7rem; font-size: max(14rem, 14px); line-height: 1.2; }
+.ft__colTitle { margin-bottom: 4rem; font-size: max(10rem, 10px); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+.ft__col a, .ft__legal a { opacity: .95; transition: opacity .2s; }
+.ft__col a:hover, .ft__legal a:hover { opacity: .6; }
+.ft__mark { position: relative; flex: none; display: block; width: 1320rem; max-width: 100%; height: auto; aspect-ratio: 1320 / 351.63; margin: 0 auto; overflow: hidden; cursor: default; }
+.ft__legal { display: flex; align-items: center; gap: 28rem; max-width: 1320rem; width: 100%; margin: 28rem auto 0; padding-top: 18rem; border-top: 1px solid rgba(255, 255, 255, .3); font-size: max(12rem, 12px); }
+.ft__legalLinks, .ft__social { display: flex; gap: 20rem; }
+.ft__social { margin-left: auto; }
 
 /* ---------- Modal ---------- */
 .modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: rgba(15, 15, 15, .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -718,9 +742,12 @@ ul { list-style: none; }
   .tm__text { width: auto; height: auto; gap: 20rem; }
   .tm__stat { font-size: 48rem; }
 
-  .ft { height: 220rem; }
-  .ft__nav .navrow__links { display: none; }
-  .ft__mark { width: 350rem; height: 93.24rem; bottom: 24rem; }
+  .ft { padding: 48rem 20rem 20rem; }
+  .ft__top { grid-template-columns: 1fr 1fr; gap: 28rem 20rem; margin-bottom: 40rem; }
+  .ft__intro { grid-column: 1 / -1; }
+  .ft__mark { width: 350rem; }
+  .ft__legal { flex-wrap: wrap; gap: 12rem 20rem; }
+  .ft__social { margin-left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

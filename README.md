@@ -60,6 +60,6 @@ in the same style, one per tool.
 
 ## Fonts
 
-`fonts/` holds Test Die Grotesk VF and Saans **trial** fonts copied from this Mac. Die Grotesk's
+`fonts/` holds the Test Die Grotesk VF **trial** font (and Neue Haas Grotesk for the iMessage phone UI) copied from this Mac. Die Grotesk's
 A/B/C/D styles are its optical sizes 6/18/30/42 (`.fA`–`.fD` in `styles.css`). Trial licences
 are fine for a presentation; licence the full fonts before anything goes live.

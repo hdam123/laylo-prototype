@@ -35,7 +35,7 @@ function useEntrance(root) {
 }
 
 const Tag = ({ children, tone = "dark", href, onClick }) => {
-  const cls = `outline-pill saans cs-tag cs-tag--${tone}`;
+  const cls = `outline-pill cs-tag cs-tag--${tone}`;
   return href
     ? html`<a class=${cls} href=${href} target="_blank" rel="noopener">${children}</a>`
     : html`<button class=${cls} onClick=${onClick}>${children}</button>`;
@@ -73,7 +73,7 @@ function Hero() {
       <div class="cs-hero__copy">
         <h1 class="h-xl fC"><${Lines} lines=${HERO.title} /></h1>
         <p class="cs-hero__sub fA">${HERO.sub[0]}<br />${HERO.sub[1]}</p>
-        <button class="cs-hero__cta outline-pill saans cs-tag cs-tag--filled" onClick=${() => openModal({ type: "demo" })}>Get a demo</button>
+        <button class="cs-hero__cta outline-pill cs-tag cs-tag--filled" onClick=${() => openModal({ type: "demo" })}>Get a demo</button>
       </div>
     </section>`;
 }
@@ -154,7 +154,7 @@ function Filter({ active, floating = false }) {
     <div class=${"cs-filter" + (floating ? " cs-filter--float" : "")} role="tablist" aria-label="Drop type">
       <span class="cs-filter__ind" style=${{ "--i": active }}></span>
       ${FILTERS.map((f, i) => html`
-        <button key=${f.label} role="tab" aria-selected=${i === active} class=${"cs-filter__btn saans" + (i === active ? " is-active" : "")}
+        <button key=${f.label} role="tab" aria-selected=${i === active} class=${"cs-filter__btn" + (i === active ? " is-active" : "")}
           onClick=${() => scrollToSection(f.target)}>${f.label}</button>`)}
     </div>`;
 }
@@ -280,7 +280,7 @@ function Music() {
                 <a class="cs-mcard__img" href=${c.href} target="_blank" rel="noopener"><img src=${c.img} alt=${c.name} loading="lazy" /></a>
                 <div class="cs-mcard__copy">
                   <div class="cs-stat">
-                    <div class="cs-stat__value saans" data-value=${c.value}>${c.value}</div>
+                    <div class="cs-stat__value" data-value=${c.value}>${c.value}</div>
                     <div class="cs-stat__label fA">${c.label}</div>
                   </div>
                   <div class="cs-mcard__foot">
@@ -364,7 +364,6 @@ async function boot() {
   await Promise.all([
     document.fonts.load('500 48px "Die"'),
     document.fonts.load('400 14px "Die"'),
-    document.fonts.load('600 10px "Saans"'),
   ]).catch(() => {});
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.scrollTo(0, 0);

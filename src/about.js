@@ -36,7 +36,7 @@ function useEntrance(root) {
 }
 
 const Tag = ({ children, tone = "dark", href, onClick }) => {
-  const cls = `outline-pill saans cs-tag cs-tag--${tone}`;
+  const cls = `outline-pill cs-tag cs-tag--${tone}`;
   return href
     ? html`<a class=${cls} href=${href} target="_blank" rel="noopener">${children}</a>`
     : html`<button class=${cls} onClick=${onClick}>${children}</button>`;
@@ -85,9 +85,9 @@ const Sleeve = ({ c, i }) => {
       <span class="ab-rec__art">
         <span class="ab-rec__disc" aria-hidden="true"><span class="fB">Laylo<br />33⅓</span></span>
         <span class="ab-rec__sleeve fC" aria-hidden="true">
-          <span class="ab-cover__row ab-cover__row--top saans"><span>${cv.top[0]}</span><span>${cv.top[1]}</span></span>
+          <span class="ab-cover__row ab-cover__row--top"><span>${cv.top[0]}</span><span>${cv.top[1]}</span></span>
           ${cv.art}
-          <span class="ab-cover__row ab-cover__row--bottom saans">
+          <span class="ab-cover__row ab-cover__row--bottom">
             <span>${cv.bottom[0].map((l, k) => html`${k ? html`<br />` : ""}${l}`)}</span><span>${cv.bottom[1]}</span>
           </span>
           <span class="ab-rec__lift"><${Arrow} /></span>
@@ -287,7 +287,7 @@ function News() {
             <span class="ab-story-card__img"><img src=${n.img} alt="" loading="lazy" /></span>
             <span class="cs-label">Laylo / ${n.source} · ${n.date}</span>
             <span class="ab-story-card__title fB">${n.title}</span>
-            <span class="outline-pill saans cs-tag cs-tag--dark ab-story-card__cta">Read more</span>
+            <span class="outline-pill cs-tag cs-tag--dark ab-story-card__cta">Read more</span>
           </a>`)}
       </div>
     </section>`;
@@ -335,7 +335,7 @@ function ChapterSwitch({ active }) {
       <div class="cs-filter cs-filter--float ab-switch" role="tablist" aria-label="Chapters">
         <span class="cs-filter__ind" style=${{ "--i": active }}></span>
         ${CHAPTERS.map((c, i) => html`
-          <button key=${c.n} role="tab" aria-selected=${i === active} class=${"cs-filter__btn saans" + (i === active ? " is-active" : "")}
+          <button key=${c.n} role="tab" aria-selected=${i === active} class=${"cs-filter__btn" + (i === active ? " is-active" : "")}
             onClick=${() => scrollToSection(c.target)}>${c.short}</button>`)}
       </div>
     </div>`;
@@ -377,7 +377,6 @@ async function boot() {
   await Promise.all([
     document.fonts.load('500 48px "Die"'),
     document.fonts.load('400 14px "Die"'),
-    document.fonts.load('600 10px "Saans"'),
   ]).catch(() => {});
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.scrollTo(0, 0);

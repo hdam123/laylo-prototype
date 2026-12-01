@@ -121,7 +121,7 @@ export function Strip({ primaryCta = false, feed = false } = {}) {
       </div>
       <div class="strip__copy">
         <p class="fB">We built everything it takes to sell out your next drop faster. For the artist with 1,000 fans and the festival selling out arenas.</p>
-        <button class=${primaryCta ? "pill pill--grey" : "outline-pill saans"} onClick=${() => openModal({ type: "signup" })}>Create a drop like this</button>
+        <button class=${primaryCta ? "pill pill--grey" : "outline-pill"} onClick=${() => openModal({ type: "signup" })}>Create a drop like this</button>
       </div>
     </section>
   `;
