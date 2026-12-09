@@ -63,7 +63,7 @@
 .ab-rec--3 .ab-rec__lift { background: var(--ink); color: #fff; }
 
 /* Corner tags: bold caps, like the site's labels. */
-.ab-cover__row { position: absolute; left: 7%; right: 7%; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 4cqw; font-size: 3.2cqw; font-weight: 700; line-height: 1.2; text-transform: uppercase; letter-spacing: .02em; }
+.ab-cover__row { position: absolute; left: 7%; right: 7%; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 4cqw; font-size: 3.2cqw; font-weight: 700; line-height: 1.2; text-transform: uppercase; }
 .ab-cover__row--top { top: 6.5%; }
 .ab-cover__row--bottom { bottom: 6.5%; }
 .ab-rec:hover .ab-cover__row--bottom > span:last-child { opacity: 0; }
@@ -206,4 +206,22 @@
   .ab-member .cs-card__name { font-size: 20rem; }
   .ab-switch .cs-filter__btn, .ab-switch .cs-filter__ind { width: 74rem; }
   .ab-switch .cs-filter__ind { transform: translateX(calc(var(--i) * 78rem)); }
+}
+
+/* Mobile spacing pass (About). */
+@media (max-width: 767px) {
+  .ab-hero__copy { padding: 0 24rem; }
+  .ab-wall { padding: 48rem 24rem 64rem; }
+  .ab-wall__grid { gap: 44rem 20rem; }
+  .ab-band__copy { left: 24rem; bottom: 36rem; }
+  .ab-story, .ab-founders, .ab-team, .ab-news, .ab-mission { padding: 104rem 24rem; }
+  .ab-story__text { margin-top: 48rem; gap: 18rem; line-height: 1.35; }
+  .ab-timeline { gap: 20rem; margin-top: 56rem; }
+  .ab-duo { gap: 64rem; margin-top: 48rem; }
+  .ab-person__img { width: 342rem; height: 342rem; }
+  .ab-person__copy { gap: 24rem; padding-top: 4rem; }
+  .ab-team__intro { gap: 32rem; margin-top: 56rem; }
+  .ab-team__grid { gap: 40rem 14rem; margin-top: 48rem; }
+  .ab-mission__pillars { margin-top: 56rem; }
+  .ab-news__grid { gap: 56rem; margin-top: 48rem; }
 }

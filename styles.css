@@ -68,7 +68,7 @@ ul { list-style: none; }
 }
 .pill:hover { background: #fff; transform: translateY(-1rem); }
 .pill--grey:hover { background: var(--purple); color: #fff; }
-.pill--purple { background: var(--purple); color: #fff; box-shadow: 0 6rem 18rem rgba(98, 87, 255, .35); }
+.pill--purple { background: var(--purple); color: #fff; }
 .pill--purple:hover { background: #5246f0; }
 .outline-pill {
   display: inline-flex; padding: 10rem 20rem; border: 1.13rem solid currentColor; border-radius: 35rem;
@@ -136,6 +136,46 @@ ul { list-style: none; }
 }
 .nav.keep-logo.on-light .navrow__logo::before { background: rgba(255, 255, 255, .6); }
 .nav.keep-logo.is-hidden .navrow__logo::before { opacity: 1; }
+
+/* Mobile menu: burger in the nav, full-screen panel. Hidden on desktop. */
+.navrow__burger { display: none; }
+.mmenu { display: none; }
+@media (max-width: 767px) {
+  .navrow__actions { gap: 8rem; }
+  .navrow__actions .pill:not(.pill--purple) { display: none; }
+  .navrow__burger { display: grid; place-content: center; gap: 5rem; width: 40rem; height: 40rem; border-radius: 50%; background: rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .nav.on-light .navrow__burger { background: rgba(0, 0, 0, .06); }
+  .navrow__burger i { display: block; width: 16rem; height: 1.5px; background: currentColor; border-radius: 1px; }
+  .mmenu {
+    display: flex; flex-direction: column; position: fixed; inset: 0; z-index: 80; padding: 0 20rem 28rem;
+    background: var(--ink); color: #fff; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s;
+  }
+  .mmenu.is-open { opacity: 1; visibility: visible; transition: opacity .35s; }
+  html.menu-open { overflow: hidden; }
+  .mmenu__bar { display: flex; align-items: center; justify-content: space-between; height: 60rem; flex: none; }
+  .mmenu__logo { width: 86.34rem; height: 23rem; }
+  .mmenu__close { position: relative; width: 40rem; height: 40rem; border-radius: 50%; background: rgba(255, 255, 255, .12); }
+  .mmenu__close i { position: absolute; left: 12rem; top: 50%; width: 16rem; height: 1.5px; background: #fff; transform: rotate(45deg); }
+  .mmenu__close i + i { transform: rotate(-45deg); }
+  .mmenu__links { display: flex; flex-direction: column; margin-top: 24rem; }
+  .mmenu__item { border-bottom: 1px solid rgba(255, 255, 255, .14); opacity: 0; transform: translateY(14rem); transition: opacity .4s, transform .5s var(--ease); }
+  .mmenu.is-open .mmenu__item { opacity: 1; transform: none; transition-delay: calc(.06s + var(--i) * .04s); }
+  .mmenu__item > a { display: block; padding: 12rem 0; font-size: 30rem; font-weight: 500; line-height: 1; text-transform: uppercase; }
+  .mmenu__groups { display: flex; flex-direction: column; padding: 0 0 14rem; }
+  .mmenu__groupHead { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10rem 0; font-size: 14rem; font-weight: 500; text-transform: uppercase; color: rgba(255, 255, 255, .75); }
+  .mmenu__groupHead svg { width: 10rem; height: 6rem; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .3s var(--ease); }
+  .mmenu__group.is-open .mmenu__groupHead svg { transform: rotate(180deg); }
+  .mmenu__tools { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease); }
+  .mmenu__tools > div { overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 12rem; }
+  .mmenu__group.is-open .mmenu__tools { grid-template-rows: 1fr; }
+  .mmenu__tool { display: flex; align-items: center; gap: 8rem; padding: 7rem 0; font-size: 14rem; text-align: left; color: #fff; }
+  .mmenu__tool .navmenu__icon { background: #a59cff; }
+  .mmenu__group.is-open .mmenu__tools > div { padding-bottom: 8rem; }
+  .mmenu__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10rem; margin-top: auto; padding-top: 32rem; }
+  .mmenu__foot .pill { font-size: 14rem; }
+  .mmenu__login { margin-left: auto; font-size: 14rem; font-weight: 500; opacity: .8; }
+}
 
 /* ---------- Hero (Landing Scroll) ---------- */
 .hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--ink); color: #fff; }
@@ -253,7 +293,7 @@ ul { list-style: none; }
   font-size: 24rem; font-weight: 500; line-height: 0.9; text-transform: uppercase; white-space: nowrap; color: #000;
 }
 .pf__label { display: inline-flex; align-items: center; gap: 8rem; }
-.pf__labelAi { padding: 4rem 7rem; border-radius: 20rem; background: var(--purple); color: #fff; font-size: 10rem; font-weight: 700; letter-spacing: .06em; line-height: 1; }
+.pf__labelAi { padding: 4rem 7rem; border-radius: 20rem; background: var(--purple); color: #fff; font-size: 10rem; font-weight: 700; line-height: 1; }
 .pf__conn { display: block; width: 40rem; height: 1px; background: linear-gradient(to left, rgba(0, 0, 0, .2), rgba(102, 102, 102, .04)); }
 /* Diagram window: starts under the step label and fades content out as it passes upward. */
 .pf__window {
@@ -317,7 +357,7 @@ ul { list-style: none; }
 .pf__browserBody { position: relative; flex: 1; display: flex; min-height: 0; }
 .pf__browserBody > img { width: 52%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 .pf__embed { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 7rem; padding: 0 12rem; background: #fff; font-size: 9rem; }
-.pf__embedEye { margin-bottom: -3rem; font-size: 8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--purple); }
+.pf__embedEye { margin-bottom: -3rem; font-size: 8rem; font-weight: 700; text-transform: uppercase; color: var(--purple); }
 .pf__embed b { font-size: 14rem; font-weight: 600; line-height: 1; text-transform: uppercase; }
 .pf__embedField { padding: 7rem 8rem; border: 1rem solid #dcdcdc; border-radius: 6rem; color: #8a8a8a; }
 .pf__embedCta { padding: 7rem 8rem; border-radius: 20rem; background: var(--purple); color: #fff; text-align: center; font-weight: 600; }
@@ -331,7 +371,7 @@ ul { list-style: none; }
 }
 .pf__aiTag {
   left: 204rem; top: 902rem; z-index: 3; padding: 6rem 12rem; border-radius: 20rem; background: var(--purple); color: #fff;
-  font-size: 10rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  font-size: 10rem; font-weight: 700; text-transform: uppercase;
 }
 .pf__aiChip { padding: 5rem 10rem; border: 1rem solid rgba(103, 93, 255, .4); border-radius: 20rem; background: #fff; color: #4a40e0; font-size: 12rem; font-weight: 500; }
 /* Under the Reach phones (their labels end near y 1381; the line to Sell starts at 1440). */
@@ -347,7 +387,7 @@ ul { list-style: none; }
 }
 .pf__agent--0 { left: 190rem; }
 .pf__agent--1 { left: 1054rem; }
-.pf__agentName { display: flex; align-items: center; gap: 7rem; margin-bottom: 6rem; font-size: 10rem; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; color: #4a40e0; }
+.pf__agentName { display: flex; align-items: center; gap: 7rem; margin-bottom: 6rem; font-size: 10rem; font-weight: 700; text-transform: uppercase; color: #4a40e0; }
 
 .pf__capLines { left: 0; top: 571rem; width: 1440rem; height: 70rem; overflow: visible; z-index: 1; fill: none; stroke: #1f1f1f; stroke-opacity: .55; stroke-width: 1; }
 .pf__capLines path { vector-effect: non-scaling-stroke; }
@@ -382,7 +422,7 @@ ul { list-style: none; }
 .pf__card--rich .pf__cardSub { margin-top: 3rem; font-size: 12rem; color: #6b6b6b; }
 .pf__score { margin-left: auto; text-align: right; line-height: 1; }
 .pf__score b { display: block; font-size: 24rem; font-weight: 600; color: var(--purple); }
-.pf__score span { font-size: 10rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6b6b6b; }
+.pf__score span { font-size: 10rem; font-weight: 700; text-transform: uppercase; color: #6b6b6b; }
 .pf__tags { display: flex; gap: 6rem; }
 .pf__tag { padding: 4rem 9rem; border-radius: 20rem; background: #efeeff; color: #4a40e0; font-size: 10rem; font-weight: 600; }
 .pf__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6rem; }
@@ -392,7 +432,7 @@ ul { list-style: none; }
 .pf__fields { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16rem; }
 .pf__fields .pf__row { height: auto; flex-direction: column; padding: 6rem 0 5rem; font-size: 12rem; font-weight: 500; line-height: 1.2; }
 .pf__fields .pf__row::before { background: rgba(0, 0, 0, .14); }
-.pf__fields .pf__row span:first-child { width: auto; font-size: 10rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8a8a8a; }
+.pf__fields .pf__row span:first-child { width: auto; font-size: 10rem; font-weight: 700; text-transform: uppercase; color: #8a8a8a; }
 .pf__phone { left: 437rem; top: 896rem; width: 566rem; height: 566rem; z-index: 2; }
 .pf__phone > * { position: absolute; }
 /* Plain phone frame: black bezel + thin metal edge, drawn around the screen with shadows. */
@@ -412,7 +452,7 @@ ul { list-style: none; }
   box-shadow: 0 0 0 6rem #111, 0 0 0 7.5rem #3a3a3c, 0 30rem 60rem rgba(0, 0, 0, .16);
 }
 .pf__chLabel {
-  display: block; margin-top: 22rem; text-align: center; font-size: 12rem; font-weight: 600; letter-spacing: .06em;
+  display: block; margin-top: 22rem; text-align: center; font-size: 12rem; font-weight: 600;
   text-transform: uppercase; color: var(--ink);
 }
 .pf__chLabel--sms { width: 203.76rem; margin-top: calc(439.59rem + 22rem); z-index: 2; }
@@ -488,7 +528,7 @@ ul { list-style: none; }
 
 /* Version A: one revenue counter in place of the bars, same panel footprint. */
 .pf__panel--rev { background: #fff; border: 1rem solid rgba(103, 93, 255, .3); box-shadow: 0 12rem 30rem rgba(103, 93, 255, .12); padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4rem; text-align: center; }
-.pf__revLabel { font-size: 10rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6b6b6b; }
+.pf__revLabel { font-size: 10rem; font-weight: 700; text-transform: uppercase; color: #6b6b6b; }
 .pf__revValue { font-size: 48rem; font-weight: 500; line-height: .9; color: var(--purple); font-variant-numeric: tabular-nums; }
 .pf__revValue .pf__barValue { flex: none; }
 .pf__revSplit { font-size: 12rem; color: #6b6b6b; white-space: pre; }
@@ -633,7 +673,7 @@ ul { list-style: none; }
 .pill--line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6); }
 .pill--line:hover { background: rgba(255, 255, 255, .12); }
 .ft__col { display: flex; flex-direction: column; align-items: flex-start; gap: 7rem; font-size: max(14rem, 14px); line-height: 1.2; }
-.ft__colTitle { margin-bottom: 4rem; font-size: max(10rem, 10px); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+.ft__colTitle { margin-bottom: 4rem; font-size: max(10rem, 10px); font-weight: 700; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
 .ft__col a, .ft__legal a { opacity: .95; transition: opacity .2s; }
 .ft__col a:hover, .ft__legal a:hover { opacity: .6; }
 .ft__mark { position: relative; flex: none; display: block; width: 1320rem; max-width: 100%; height: auto; aspect-ratio: 1320 / 351.63; margin: 0 auto; overflow: hidden; cursor: default; }
@@ -649,7 +689,7 @@ ul { list-style: none; }
 .modal__title { font-size: 36px; font-weight: 500; line-height: .95; text-transform: uppercase; }
 .modal__sub { margin-top: 10px; font-size: 14px; line-height: 1.3; opacity: .75; }
 .modal__fields { display: grid; gap: 12px; margin-top: 22px; }
-.field { display: grid; gap: 6px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+.field { display: grid; gap: 6px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
 .field input, .field select {
   font: 500 15px/1.2 "Die", sans-serif; font-variation-settings: "opsz" 6; text-transform: none; letter-spacing: 0;
   padding: 12px 14px; border: 1px solid #d9d9d9; border-radius: 10px; background: #fafafa; color: var(--ink); outline: none;
@@ -685,7 +725,8 @@ ul { list-style: none; }
 
   .hero__left { width: 100%; height: 58%; }
   .hero__right { --p: max(calc(100vw / 720), calc(42vh / 800)); left: 0; width: 100%; top: 58%; height: 42%; }
-  .hero__copy { top: 60%; width: 340rem; gap: 20rem; }
+  .hero__copy { top: auto; bottom: calc(42% + 22rem); transform: translateX(-50%); width: 340rem; gap: 16rem; }
+  .hero__left::after { content: ""; position: absolute; inset: 40% 0 0; z-index: 1; background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .55)); pointer-events: none; }
   .hero__title { font-size: 26rem; white-space: normal; }
 
   .strip { height: 640rem; }
@@ -760,4 +801,209 @@ ul { list-style: none; }
   .tools__frame { min-height: 0; padding: 80rem 20rem 60rem; }
   .pillars { grid-template-columns: 1fr; gap: 48rem; margin-top: 36rem; }
   .pillar__name { font-size: 26rem; }
+}
+
+/* ---------- Platform on mobile (Version A): a stack instead of the pinned camera ---------- */
+.pfm { display: none; }
+@media (max-width: 767px) {
+  .pf__pin--desk { display: none; }
+  .pfm { display: block; padding: 90rem 0 72rem; color: var(--ink); }
+  .pfm__head { padding: 0 20rem; text-align: center; }
+  .pfm__head .h-xl { color: #000; }
+  .pfm .pfm__sub { position: static; transform: none; width: auto; margin: 12rem auto 0; max-width: 320rem; }
+  .pfm__step { display: flex; flex-direction: column; align-items: center; }
+  .pfm__label { display: flex; align-items: center; justify-content: center; gap: 8rem; margin: 44rem 20rem 20rem; font-size: 20rem; font-weight: 500; line-height: 1; text-transform: uppercase; text-align: center; }
+  .pfm__num { font-size: 10rem; font-weight: 700; padding: 4rem 7rem; border: 1rem solid currentColor; border-radius: 20rem; }
+  .pfm__label .pf__labelAi { flex: none; }
+
+  /* Sideways rows: snap per card, the next card peeking in. */
+  .pfm__scroll {
+    display: flex; gap: 12rem; width: 100%; padding: 4rem 20rem 24rem; overflow-x: auto; scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .pfm__scroll::-webkit-scrollbar { display: none; }
+  .pfm__scroll > * { flex: none; scroll-snap-align: center; }
+  .pfm__cap { position: relative; width: 300rem; }
+  .pfm__cap .pf__capMedia { height: 190rem; }
+
+  .pfm__flow { display: flex; flex-direction: column; align-items: center; }
+  .pfm__flow i { display: block; width: 1px; height: 28rem; background: rgba(31, 31, 31, .5); }
+  .pfm .pfm__pill { position: relative; left: auto; top: auto; translate: none; }
+  .pfm .pfm__card { position: relative; left: auto; top: auto; width: 350rem; height: auto; }
+
+  .pfm__ai {
+    position: relative; margin: 0 12rem; padding: 18rem 0 28rem; border-radius: 24rem;
+    border: 1.5rem solid rgba(103, 93, 255, .55);
+    background: linear-gradient(180deg, rgba(103, 93, 255, .07), rgba(103, 93, 255, .02) 40%, rgba(103, 93, 255, .06));
+  }
+  .pfm .pfm__aiTag { position: relative; left: auto; top: auto; display: table; margin: 0 0 0 16rem; }
+  .pfm__ai .pfm__label { margin-top: 24rem; font-size: 18rem; flex-wrap: wrap; }
+  .pfm__ai .pfm__scroll { padding-left: 16rem; padding-right: 16rem; }
+  .pfm__phone { position: relative; scale: 1; width: 203.76rem; }
+  .pfm__phone .pf__sideScreen { margin: 8rem; }
+  .pfm__phone .pf__chLabel { margin-top: 14rem; }
+  .pfm__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6rem; padding: 0 16rem; }
+  .pfm__chips .pf__aiTiming { flex-basis: 100%; justify-content: center; margin: 6rem 0 0; text-align: center; }
+
+  .pfm__icons { display: grid; grid-template-columns: repeat(6, 48rem); gap: 8rem; justify-content: center; }
+  .pfm .pfm__icon { position: relative; width: 48rem; height: 48rem; }
+  .pfm .pfm__icon.is-round { border-radius: 13rem; }
+  .pfm .pfm__rev { position: relative; left: auto; top: auto; width: 334rem; height: auto; padding: 20rem 12rem; }
+  .pfm .pfm__rev .pf__revValue { font-size: 44rem; }
+  .pfm .pfm__split { white-space: normal; }
+  .pfm__agents { display: grid; grid-template-columns: 1fr 1fr; gap: 10rem; width: 334rem; margin-top: 12rem; }
+  .pfm .pfm__agent { position: relative; left: auto; top: auto; width: auto; min-height: 0; }
+}
+
+/* ---------- Mobile spacing pass: 24 gutters, ~110 above / ~96 below each section, looser rows ---------- */
+@media (max-width: 767px) {
+  .h-xl { line-height: .96; }
+  .navrow__logo { left: 24rem; }
+  .navrow__actions { right: 20rem; }
+
+  .hero__copy { bottom: calc(42% + 32rem); gap: 22rem; }
+  .hero__title { line-height: .96; }
+
+  .strip { height: 760rem; }
+  .strip__title { top: 104rem; padding: 0 24rem; }
+  .strip__viewport { top: 250rem; }
+  .strip__track { gap: 14rem; }
+  .strip__copy { top: 580rem; width: 326rem; gap: 22rem; }
+
+  /* Platform stack */
+  .pfm { padding: 112rem 0 104rem; }
+  .pfm__head { padding: 0 24rem; }
+  .pfm .pfm__sub { margin-top: 18rem; max-width: 310rem; line-height: 1.3; }
+  .pfm__label { margin: 72rem 24rem 28rem; }
+  .pfm__scroll { gap: 16rem; padding: 4rem 24rem 32rem; scroll-padding: 0 24rem; }
+  .pfm__cap { width: 290rem; padding: 16rem; }
+  .pfm__cap .pf__capHead { margin-bottom: 14rem; }
+  .pfm__flow i { height: 40rem; }
+  .pfm .pfm__card { width: 342rem; padding: 24rem; gap: 16rem; }
+  .pfm__ai { margin: 8rem 16rem 0; padding: 24rem 0 40rem; border-radius: 28rem; }
+  .pfm .pfm__aiTag { margin-left: 20rem; }
+  .pfm__ai .pfm__label { margin-top: 36rem; }
+  .pfm__ai .pfm__scroll { padding-left: 20rem; padding-right: 20rem; }
+  .pfm__chips { gap: 8rem; padding: 0 20rem; }
+  .pfm__chips .pf__aiTiming { margin-top: 10rem; }
+  .pfm__icons { grid-template-columns: repeat(3, 56rem); gap: 14rem 18rem; }
+  .pfm .pfm__icon { width: 56rem; height: 56rem; }
+  .pfm .pfm__rev { width: 318rem; padding: 28rem 20rem; gap: 8rem; }
+  .pfm__agents { grid-template-columns: 1fr; gap: 12rem; width: 318rem; margin-top: 16rem; }
+  .pfm .pfm__agent { padding: 16rem 18rem; }
+
+  /* Agents */
+  .ag__pin, .tm__pin { padding: 112rem 0 104rem; }
+  .ag__sub { margin: 18rem 24rem 0; }
+  .ag__tabs { margin-top: 32rem; width: 342rem; }
+  .ag__body { padding: 48rem 24rem 0; gap: 40rem; }
+  .ag__steps { gap: 32rem; }
+  .ag__stepText { margin-top: 14rem; line-height: 1.25; }
+  .ag__img { width: 342rem; height: 342rem; }
+  .ag__right { gap: 28rem; }
+
+  /* Tools */
+  .tools__frame { padding: 112rem 24rem 104rem; }
+  .pillars { gap: 64rem; margin-top: 48rem; }
+  .pillar__intro { margin-top: 10rem; }
+  .pillar__list { margin-top: 24rem; }
+  .ptool__row { padding: 15rem 0; gap: 14rem; }
+  .ptool__name { font-size: 18rem; }
+
+  /* Testimonials */
+  .tm__title { padding: 0 24rem; line-height: .96; }
+  .tm__track { margin-top: 48rem; padding: 0 24rem; gap: 16rem; scroll-padding: 0 24rem; }
+  .tm__card { width: 290rem; }
+  .tm__img { width: 290rem; height: 290rem; }
+  .tm__text { gap: 16rem; padding-top: 20rem; }
+  .tm__stat { font-size: 44rem; }
+
+  /* Footer */
+  .ft { padding: 80rem 24rem 32rem; }
+  .ft__top { gap: 44rem 24rem; margin-bottom: 64rem; }
+  .ft__intro { gap: 28rem; }
+  .ft__col { gap: 12rem; }
+  .ft__colTitle { margin-bottom: 6rem; }
+  .ft__mark { width: 342rem; }
+  .ft__legal { margin-top: 36rem; padding-top: 24rem; gap: 16rem 20rem; }
+}
+
+/* Homepage on mobile: taller sections (more air above and below each block). */
+@media (max-width: 767px) {
+  .strip { height: 840rem; }
+  .strip__title { top: 136rem; }
+  .strip__viewport { top: 300rem; }
+  .strip__copy { top: 640rem; }
+
+  .pfm { padding: 144rem 0 136rem; }
+  .pfm__label { margin-top: 96rem; margin-bottom: 32rem; }
+  .pfm__flow i { height: 48rem; }
+  .pfm__ai { margin-top: 16rem; padding-bottom: 48rem; }
+
+  .ag__pin, .tm__pin { padding: 144rem 0 136rem; }
+  .ag__tabs { margin-top: 40rem; }
+  .ag__body { padding-top: 56rem; gap: 48rem; }
+
+  .tools__frame { padding: 144rem 24rem 136rem; }
+  .pillars { gap: 80rem; margin-top: 64rem; }
+
+  .tm__track { margin-top: 56rem; }
+  .ft { padding-top: 96rem; }
+}
+@media (max-width: 767px) {
+  /* Inside the AI frame the connector line carries the gap, so the step label sits closer. */
+  .pfm__ai .pfm__label { margin-top: 40rem; }
+  .pfm__ai > .pfm__step:first-of-type .pfm__label { margin-top: 32rem; }
+}
+
+/* Tools on mobile: Capture / Convert / AI Agents toggle, one pillar shown at a time. Hidden on desktop. */
+.tools__tabs { display: none; }
+@media (max-width: 767px) {
+  .tools__tabs {
+    position: relative; display: flex; gap: 4rem; width: 342rem; height: 39rem; margin: 40rem auto 0; padding: 4rem;
+    border-radius: 30rem; background: #efefef;
+  }
+  .tools__ind { position: absolute; left: 0; top: 4rem; height: 31rem; width: 0; border-radius: 35rem; background: var(--purple); z-index: 1; }
+  .tools__tab {
+    position: relative; z-index: 0; flex: 1; height: 31rem; border-radius: 35rem; background: #fff; color: var(--ink);
+    font-size: 10rem; font-weight: 700; text-transform: uppercase; line-height: normal; transition: color .35s var(--ease), background .35s;
+  }
+  .tools__tab.is-active { background: transparent; color: #fff; z-index: 2; }
+  .pillars { margin-top: 40rem; }
+  .pillar { display: none; }
+  .pillar.is-shown { display: flex; animation: tools-in .45s var(--ease); }
+  .pillar__name { display: none; }
+  .pillar__intro { margin-top: 0; text-align: center; }
+  @keyframes tools-in { from { opacity: 0; transform: translateY(12rem); } }
+}
+
+/* Mobile: a touch more line spacing on every uppercase display heading (was .88–.96).
+   :root raises specificity so this also wins over cs.css / about.css, which load later. */
+@media (max-width: 767px) {
+  :root .h-xl, :root .hero__title, :root .tm__title, :root .ft__tagline,
+  :root .pf__capName, :root .pf__cardName, :root .pfm__label, :root .ag__stat, :root .tool__name, :root .pillar__name,
+  :root .mmenu__item > a, :root .tm__stat,
+  :root .cs-h36, :root .cs-card__name, :root .cs-stat__value, :root .cs-mcard__name, :root .lib-cover__name,
+  :root .ab-hero__title, :root .ab-timeline__year, :root .ab-rec__title { line-height: 1.04; }
+  /* The hero's rotating word sits in a slot one line tall. */
+  :root .hero__slot { height: 1.04em; }
+}
+
+/* Footer links on mobile: a little tighter. */
+@media (max-width: 767px) {
+  .ft__col { gap: 8rem; }
+}
+
+/* One toggle size site-wide: 40 tall (4 padding), 32 tall buttons and indicator.
+   Same as the About chapter switch; cs.css sets the Case Studies filters to match. */
+.ag__tabs, .tools__tabs { height: 40rem; }
+.ag__tab, .ag__ind, .tools__tab, .tools__ind { height: 32rem; }
+
+/* One button height site-wide: every pill-shaped button is 38 tall, same as .pill. */
+.outline-pill { box-sizing: border-box; height: max(38rem, 36px); padding: 0 20rem; align-items: center; justify-content: center; }
+.ag__caseLink { box-sizing: border-box; height: max(38rem, 36px); padding: 0 max(18rem, 16px); border-radius: 30rem; }
+.pill { height: max(38rem, 36px); }
+@media (max-width: 767px) {
+  .navrow__burger, .mmenu__close { width: 38rem; height: 38rem; }
+  .mmenu__close i { left: 11rem; }
 }

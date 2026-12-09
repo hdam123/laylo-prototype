@@ -127,3 +127,13 @@ export function ChannelScreens() {
         <span class="pf__chLabel fB">${label}</span>
       </div>`)}`;
 }
+
+// Mobile: the same four phones, in flow (no canvas positions), for a swipeable row.
+export function ChannelPhones() {
+  return html`
+    ${SIDES.map(({ label, el: Screen }) => html`
+      <div key=${label} class="pf__side nhg pfm__phone">
+        <div class="pf__sideScreen"><${Screen} /></div>
+        <span class="pf__chLabel fB">${label}</span>
+      </div>`)}`;
+}

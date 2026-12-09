@@ -1,4 +1,4 @@
-import { html, useRef, useLayoutEffect, A, scrollToSection, scrollToY, useModal } from "./lib.js";
+import { html, useRef, useState, useEffect, useLayoutEffect, A, getLenis, scrollToSection, scrollToY, useModal } from "./lib.js";
 import { NAV_LINKS, TOOL_GROUPS } from "./content.js";
 
 // Platform dropdown: the three tool groups (Capture / Convert / AI Agents) as columns. Opens on hover
@@ -25,7 +25,7 @@ function PlatformMenu() {
 }
 
 // Shared nav row: used fixed at the top of the page and again inside the footer.
-export function NavRow({ showLogo = true }) {
+export function NavRow({ showLogo = true, onMenu = null }) {
   const openModal = useModal();
   // Links point at homepage sections; on other pages (no such section) they go to the homepage.
   const go = (e, id) => {
@@ -51,9 +51,63 @@ export function NavRow({ showLogo = true }) {
         <button class="navrow__login" onClick=${() => openModal({ type: "login" })}>Log in</button>
         <button class="pill" onClick=${() => openModal({ type: "demo" })}>Get a demo</button>
         <button class="pill pill--purple" onClick=${() => openModal({ type: "signup" })}>Sign up</button>
+        ${onMenu && html`<button class="navrow__burger" aria-label="Open menu" aria-expanded="false" onClick=${onMenu}><i></i><i></i></button>`}
       </div>
     </div>
   `;
+}
+
+// Mobile: full-screen menu. The section links, Platform's tools (tap a group to open it) and the CTAs.
+function MobileMenu({ open, onClose }) {
+  const openModal = useModal();
+  const [group, setGroup] = useState(null);
+  useEffect(() => {
+    const l = getLenis();
+    document.documentElement.classList.toggle("menu-open", open);
+    if (l) open ? l.stop() : l.start();
+    if (!open) setGroup(null);
+  }, [open]);
+  const go = (e, id) => {
+    e.preventDefault(); onClose();
+    if (!document.getElementById(id)) { location.href = "./index.html"; return; }
+    setTimeout(() => scrollToSection(id), 50);
+  };
+  const act = (type) => { onClose(); openModal({ type }); };
+  return html`
+    <div class=${"mmenu" + (open ? " is-open" : "")} aria-hidden=${!open}>
+      <div class="mmenu__bar">
+        <img class="mmenu__logo" src=${A("logo.svg")} alt="Laylo" />
+        <button class="mmenu__close" aria-label="Close menu" onClick=${onClose}><i></i><i></i></button>
+      </div>
+      <nav class="mmenu__links fC" aria-label="Main">
+        ${NAV_LINKS.map((l, i) => l.menu ? html`
+          <div key=${l.label} class="mmenu__item" style=${{ "--i": i }}>
+            <a href=${"#" + l.target} onClick=${(e) => go(e, l.target)}>${l.label}</a>
+            <div class="mmenu__groups fA">
+              ${TOOL_GROUPS.map((g) => html`
+                <div key=${g.label} class=${"mmenu__group" + (group === g.label ? " is-open" : "")}>
+                  <button class="mmenu__groupHead" aria-expanded=${group === g.label} onClick=${() => setGroup(group === g.label ? null : g.label)}>
+                    <span>${g.label}</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>
+                  </button>
+                  <div class="mmenu__tools"><div>
+                    ${g.tools.map((t) => html`
+                      <button key=${t.name} class="mmenu__tool" onClick=${() => { onClose(); openModal({ type: "tool", tool: t, group: g.label }); }}>
+                        <span class="navmenu__icon" aria-hidden="true" style=${{ "--icon": `url("${t.icon}")` }}></span>${t.name}
+                      </button>`)}
+                  </div></div>
+                </div>`)}
+            </div>
+          </div>` : html`
+          <div key=${l.label} class="mmenu__item" style=${{ "--i": i }}><a href=${"#" + l.target} onClick=${(e) => go(e, l.target)}>${l.label}</a></div>`)}
+        <div class="mmenu__item" style=${{ "--i": NAV_LINKS.length }}><a href="./case-studies.html">Case studies</a></div>
+        <div class="mmenu__item" style=${{ "--i": NAV_LINKS.length + 1 }}><a href="./about.html">About</a></div>
+      </nav>
+      <div class="mmenu__foot fA">
+        <button class="pill pill--white" onClick=${() => act("signup")}>Sign up</button>
+        <button class="pill pill--line" onClick=${() => act("demo")}>Get a demo</button>
+        <button class="mmenu__login" onClick=${() => act("login")}>Log in</button>
+      </div>
+    </div>`;
 }
 
 // Hides while scrolling down, comes back on scroll up; gets a dark backing once off the hero top.
@@ -86,5 +140,8 @@ export function Nav({ keepUntil, keepLogo = false } = {}) {
     checkTheme();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  return html`<header class=${"nav" + (keepLogo ? " keep-logo" : "")} ref=${ref}><${NavRow} /></header>`;
+  const [menu, setMenu] = useState(false);
+  return html`
+    <header class=${"nav" + (keepLogo ? " keep-logo" : "")} ref=${ref}><${NavRow} onMenu=${() => setMenu(true)} /></header>
+    <${MobileMenu} open=${menu} onClose=${() => setMenu(false)} />`;
 }

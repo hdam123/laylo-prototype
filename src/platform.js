@@ -1,6 +1,6 @@
 import { html, useRef, useLayoutEffect, gsap, rem, A, DESKTOP, MOBILE } from "./lib.js";
 import { PLATFORM_STEPS, FAN_CARD, FAN_PROFILE, BARS, CAPTURE, AI_AGENTS } from "./content.js";
-import { ChannelScreens, CHANNEL_CENTRES } from "./channels.js";
+import { ChannelScreens, ChannelPhones, CHANNEL_CENTRES } from "./channels.js";
 
 // Positions are Figma px (== rem) inside the 1440-wide frame, taken from Landing Page
 // Section 2A (top part) and storyboard frame 2C (bottom part, offset by +1279).
@@ -185,6 +185,91 @@ function Canvas({ updated }) {
   `;
 }
 
+// Mobile (Version A): the same story as a stack instead of a pinned camera. Capture cards and
+// channel phones swipe sideways; Fan CRM, the AI frame, revenue and agents follow in one column.
+const PARTNERS = [["icon-dice.png", "light"], ["icon-posh.png", "light"], ["icon-shotgun.png", true], ["icon-tixr.png", true], ["icon-eventbrite.svg", true], ["icon-shopify.svg", "light"]];
+const Step = ({ n, label, ai }) => html`
+  <div class="pfm__label fB"><span class="pfm__num">0${n}</span><span>${label}</span>${ai && html`<span class="pf__labelAi">✦ AI</span>`}</div>`;
+const Flow = ({ pill }) => html`<div class="pfm__flow" aria-hidden="true"><i></i>${pill && html`<span class="pf__pill pfm__pill">${pill}</span><i></i>`}</div>`;
+
+function PlatformMobile() {
+  const total = BARS.reduce((n, b) => n + b.value, 0);
+  return html`
+    <div class="pfm">
+      <div class="pfm__head">
+        <h2 class="h-xl fC">The drop marketing platform<br />that started it all.</h2>
+        <p class="pf__sub pfm__sub fB">Reach every fan the second you go live — all from one place.</p>
+      </div>
+
+      <div class="pfm__step">
+        <${Step} n=${1} label=${PLATFORM_STEPS[0]} />
+        <div class="pfm__scroll pfm__caps">
+          ${CAPTURE.map((c) => html`
+            <article key=${c.key} class=${"pf__cap pfm__cap pf__cap--" + c.key}>
+              <div class="pf__capHead">
+                <span class="pf__capName fC">${c.name}</span>
+                ${c.key === "socials"
+                  ? html`<span class="pf__capIcons">${c.icons.map((f) => html`<img key=${f} src=${A(f)} alt="" />`)}</span>`
+                  : html`<span class="pf__capSub fA">${c.sub}</span>`}
+              </div>
+              <${CapMedia} c=${c} />
+            </article>`)}
+        </div>
+        <${Flow} pill="Fan CRM" />
+        <div class="pf__card pf__card--rich pfm__card fA">
+          <div class="pf__cardHead">
+            <img class="pf__avatar" src=${A("fan-avatar.jpg")} alt="" />
+            <div>
+              <div class="pf__cardName fB">Jordan r.</div>
+              <div class="pf__cardSub">One of your notable fans</div>
+            </div>
+            <div class="pf__score"><b class="fB">${FAN_PROFILE.score}</b><span>Fan score</span></div>
+          </div>
+          <div class="pf__tags">${FAN_PROFILE.tags.map((t) => html`<span key=${t} class="pf__tag">${t}</span>`)}</div>
+          <div class="pf__stats">
+            ${FAN_PROFILE.stats.map(([v, k]) => html`<div key=${k} class="pf__stat"><b class="fB">${v}</b><span>${k}</span></div>`)}
+          </div>
+          <div class="pf__fields">
+            ${FAN_PROFILE.fields.map(([k, v]) => html`<div key=${k} class="pf__row"><span>${k}</span><span>${v}</span></div>`)}
+          </div>
+        </div>
+        <${Flow} />
+      </div>
+
+      <div class="pfm__ai">
+        <span class="pf__aiTag pfm__aiTag">✦ ${AI_AGENTS.tag}</span>
+        <div class="pfm__step">
+          <${Step} n=${2} label=${PLATFORM_STEPS[1]} ai />
+          <div class="pfm__scroll pfm__phones"><${ChannelPhones} /></div>
+          <div class="pfm__chips">
+            ${AI_AGENTS.chips.map((c) => html`<span key=${c} class="pf__aiChip fA">${c}</span>`)}
+            <span class="pf__aiTiming fA"><span class="pf__aiDot"></span>${AI_AGENTS.timing}</span>
+          </div>
+        </div>
+        <${Flow} />
+        <div class="pfm__step">
+          <${Step} n=${3} label=${PLATFORM_STEPS[2]} ai />
+          <div class="pfm__icons">
+            ${PARTNERS.map(([src, round]) => html`<img key=${src} class=${"pf__icon pfm__icon" + (round ? " is-round" : "") + (round === "light" ? " is-light" : "")} src=${A(src)} alt="" />`)}
+          </div>
+          <${Flow} />
+          <div class="pf__panel pf__panel--rev pfm__rev">
+            <span class="pf__revLabel fB">Revenue from this drop</span>
+            <span class="pf__revValue fB"><span class="pfm__count" data-value=${total}>$${total.toLocaleString("en-US")}</span></span>
+            <span class="pf__revSplit pfm__split fA">${[...BARS].reverse().map((b) => `${{ TOUR: "Tickets", MERCH: "Merch", MUSIC: "Streams" }[b.label]} $${b.value.toLocaleString("en-US")}`).join("  ·  ")}</span>
+          </div>
+          <div class="pfm__agents">
+            ${AI_AGENTS.agents.map((a) => html`
+              <div key=${a.name} class="pf__agent pfm__agent">
+                <div class="pf__agentName fB"><span class="pf__aiDot"></span>${a.name}</div>
+                <p class="fA">${a.body}</p>
+              </div>`)}
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
 // Storyboards 2A → 2B → 2C. Headline and subline stay pinned; the step label slides left
 // to the next one while the diagram below builds itself and the camera pans down it.
 export function Platform({ updated = false } = {}) {
@@ -193,7 +278,20 @@ export function Platform({ updated = false } = {}) {
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
-      mm.add({ desktop: DESKTOP, mobile: MOBILE }, (c) => {
+      // Mobile (Version A) has its own stacked layout: blocks rise in as they scroll into view.
+      if (updated) mm.add(MOBILE, () => {
+        gsap.utils.toArray(".pfm__head, .pfm__label, .pfm__scroll, .pfm__card, .pfm__chips, .pfm__icons, .pfm__rev, .pfm__agent").forEach((el) => {
+          gsap.from(el, { y: 36, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
+        });
+        const count = root.current.querySelector(".pfm__count");
+        if (count) {
+          const o = { v: 0 };
+          gsap.to(o, { v: +count.dataset.value, duration: 1.6, ease: "power2.out",
+            scrollTrigger: { trigger: count, start: "top 85%" },
+            onUpdate: () => { count.textContent = "$" + Math.round(o.v).toLocaleString("en-US"); } });
+        }
+      });
+      mm.add(updated ? { desktop: DESKTOP } : { desktop: DESKTOP, mobile: MOBILE }, (c) => {
         const q = gsap.utils.selector(root);
         const canvas = q(".pf__canvas")[0];
         const track = q(".pf__track")[0];
@@ -296,7 +394,8 @@ export function Platform({ updated = false } = {}) {
 
   return html`
     <section class="pf" data-nav="light" id="platform" ref=${root}>
-      <div class="pf__pin">
+      ${updated && html`<${PlatformMobile} />`}
+      <div class=${"pf__pin" + (updated ? " pf__pin--desk" : "")}>
         <div class="pf__window"><${Canvas} updated=${updated} /></div>
         <div class="stage pf__stage">
           <div class="pf__head">

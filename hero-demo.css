@@ -38,7 +38,7 @@
 .hd__stops { width: calc(196 * var(--p)); display: flex; flex-direction: column; gap: calc(4 * var(--p)); }
 .hd__stop { display: flex; align-items: center; gap: calc(8 * var(--p)); padding: calc(5 * var(--p)) calc(8 * var(--p)); border: 1px solid #3a3a3d; border-radius: calc(8 * var(--p)); transition: border-color .3s, background .3s; }
 .hd__dt { width: calc(18 * var(--p)); display: flex; flex-direction: column; align-items: center; font-size: calc(9 * var(--p)); font-weight: 500; line-height: 1; }
-.hd__dt small, .hd__ct small { margin-top: calc(1.5 * var(--p)); font-size: calc(5.5 * var(--p)); letter-spacing: .06em; text-transform: uppercase; color: #8d8d92; }
+.hd__dt small, .hd__ct small { margin-top: calc(1.5 * var(--p)); font-size: calc(5.5 * var(--p)); text-transform: uppercase; color: #8d8d92; }
 .hd__ct { flex: 1; display: flex; flex-direction: column; font-size: calc(7.6 * var(--p)); line-height: 1.1; }
 .hd__ck { width: calc(11 * var(--p)); height: calc(11 * var(--p)); border-radius: 50%; border: 1px solid #6b6b6e; transition: background .25s, box-shadow .25s, border-color .25s; }
 .hd__stop.is-picked, .hd__stop.is-on { border-color: #fff; }
@@ -55,7 +55,7 @@
 .hd__dpSp { position: absolute; left: calc(12 * var(--p)); bottom: calc(24 * var(--p)); z-index: 1; width: calc(24 * var(--p)); height: calc(24 * var(--p)); display: grid; place-items: center; border-radius: calc(6 * var(--p)); background: #000; }
 .hd__dpSp svg { width: calc(16 * var(--p)); height: calc(16 * var(--p)); }
 .hd__dpBody { position: relative; margin-top: calc(-16 * var(--p)); padding: 0 calc(14 * var(--p)); display: flex; flex-direction: column; gap: calc(7 * var(--p)); }
-.hd__dpEye { font-size: calc(6.5 * var(--p)); letter-spacing: .14em; text-transform: uppercase; color: #a9acb6; }
+.hd__dpEye { font-size: calc(6.5 * var(--p)); text-transform: uppercase; color: #a9acb6; }
 .hd__dpH { font-size: calc(17 * var(--p)); font-weight: 500; line-height: 1.02; letter-spacing: -.01em; }
 .hd__dpP { font-size: calc(7.5 * var(--p)); color: #c6c8cf; }
 .hd__dpBtn { height: calc(26 * var(--p)); display: flex; align-items: center; justify-content: center; gap: calc(5 * var(--p)); border-radius: 99px; background: #fff; color: #000; font-size: calc(8 * var(--p)); font-weight: 500; }
