@@ -1007,3 +1007,23 @@ ul { list-style: none; }
   .navrow__burger, .mmenu__close { width: 38rem; height: 38rem; }
   .mmenu__close i { left: 11rem; }
 }
+
+/* Mobile fixes. */
+@media (max-width: 767px) {
+  /* Footer: less empty space above the tagline. */
+  .ft { padding-top: 56rem; }
+  /* No visible scrollbars on the sideways rows. */
+  body * { scrollbar-width: none; }
+  body *::-webkit-scrollbar { display: none; }
+  /* Headlines: ignore the desktop line splits and wrap naturally, balanced. Each desktop line is a
+     .mask block; on phones they run on as one sentence (the reveal then just fades with the section). */
+  :root .h-xl { text-wrap: balance; }
+  :root .h-xl > .mask, :root .h-xl > .mask > span { display: inline; }
+  :root .h-xl > .mask:not(:last-child)::after { content: " "; }
+}
+
+/* Mobile: no scrollbars anywhere, the page's own vertical one included. */
+@media (max-width: 767px) {
+  html, body { scrollbar-width: none; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+}

@@ -197,7 +197,7 @@ function PlatformMobile() {
   return html`
     <div class="pfm">
       <div class="pfm__head">
-        <h2 class="h-xl fC">The drop marketing platform<br />that started it all.</h2>
+        <h2 class="h-xl fC">The drop marketing platform that started it all.</h2>
         <p class="pf__sub pfm__sub fB">Reach every fan the second you go live — all from one place.</p>
       </div>
 

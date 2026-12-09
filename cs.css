@@ -258,3 +258,18 @@
 
 /* One toggle size site-wide (see styles.css): 32 tall buttons in a 40 tall pill. */
 .lib-filter__btn { height: 32rem; }
+
+/* Mobile fixes (Case Studies). */
+@media (max-width: 767px) {
+  /* Genre list opens centred under its button. */
+  .lib-gmenu__list { left: 50%; right: auto; translate: -50% 0; transform-origin: top center; }
+  /* No floating filter bar at the bottom of the screen on phones. */
+  .cs-floatwrap { display: none; }
+  /* Covers: thinner frame round the photo, category capsule at the photo's bottom edge. */
+  .lib-cover { padding: 6rem 6rem 0; }
+  .lib-cover__no { top: auto; bottom: 8rem; right: 8rem; }
+  .lib-cover__band { padding-left: 0; padding-right: 0; }
+}
+
+/* Covers: no category capsule over the photo (all sizes). */
+.lib-cover__no { display: none; }
