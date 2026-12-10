@@ -14,14 +14,6 @@ export const DESKTOP = "(min-width: 768px)";
 export const MOBILE = "(max-width: 767px)";
 export const REDUCED = "(prefers-reduced-motion: reduce)";
 
-// Phones: pin by transform, not position: fixed. iOS Safari 26 paints its status bar and
-// toolbar with the colour of fixed layers touching the screen edges, so fixed full-screen
-// pins turned both bars solid black. Must run before any ScrollTrigger is created.
-// (No normalizeScroll: it stopped the Platform rows' scrollLeft scrub and sideways swipes.)
-if (window.matchMedia(MOBILE).matches && window.matchMedia("(pointer: coarse)").matches) {
-  ScrollTrigger.defaults({ pinType: "transform" });
-}
-
 // 1 rem == 1 Figma px on desktop (see html font-size in styles.css).
 export const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
 

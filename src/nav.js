@@ -127,9 +127,6 @@ export function Nav({ keepUntil, keepLogo = false } = {}) {
       });
       const light = under?.dataset.nav === "light";
       el.classList.toggle("on-light", light);
-      // Phone browsers tint their status bar and toolbar from the page background,
-      // so it follows the section on screen instead of staying dark everywhere.
-      document.documentElement.classList.toggle("page-light", light);
     };
     const onScroll = () => {
       checkTheme();
