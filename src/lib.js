@@ -6,6 +6,11 @@ export const gsap = window.gsap;
 export const ScrollTrigger = window.ScrollTrigger;
 
 gsap.registerPlugin(ScrollTrigger);
+// iOS: the toolbar shrinking/growing while you scroll changes the window height. Don't
+// recalculate every trigger when that happens (it made pinned sections jump and shake),
+// and switch pins in a frame early so they don't flicker as they lock.
+ScrollTrigger.config({ ignoreMobileResize: true });
+ScrollTrigger.defaults({ anticipatePin: 1 });
 
 export const A = (name) => `./assets/${name}`;
 

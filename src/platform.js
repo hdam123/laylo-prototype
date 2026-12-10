@@ -202,6 +202,7 @@ function PlatformMobile() {
       </div>
 
       <div class="pfm__step">
+        <div class="pfm__pin">
         <${Step} n=${1} label=${PLATFORM_STEPS[0]} />
         <div class="pfm__scroll pfm__caps">
           ${CAPTURE.map((c) => html`
@@ -214,6 +215,7 @@ function PlatformMobile() {
               </div>
               <${CapMedia} c=${c} />
             </article>`)}
+        </div>
         </div>
         <${Flow} pill="Fan CRM" />
         <div class="pf__card pf__card--rich pfm__card fA">
@@ -238,7 +240,7 @@ function PlatformMobile() {
 
       <div class="pfm__ai">
         <span class="pf__aiTag pfm__aiTag">✦ ${AI_AGENTS.tag}</span>
-        <div class="pfm__step">
+        <div class="pfm__step pfm__pin">
           <${Step} n=${2} label=${PLATFORM_STEPS[1]} ai />
           <div class="pfm__scroll pfm__phones"><${ChannelPhones} /></div>
           <div class="pfm__chips">
@@ -280,8 +282,23 @@ export function Platform({ updated = false } = {}) {
       const mm = gsap.matchMedia();
       // Mobile (Version A) has its own stacked layout: blocks rise in as they scroll into view.
       if (updated) mm.add(MOBILE, () => {
-        gsap.utils.toArray(".pfm__head, .pfm__label, .pfm__scroll, .pfm__card, .pfm__chips, .pfm__icons, .pfm__rev, .pfm__agent").forEach((el) => {
+        gsap.utils.toArray(".pfm__head, .pfm__card, .pfm__chips, .pfm__icons, .pfm__rev, .pfm__agent").forEach((el) => {
           gsap.from(el, { y: 36, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
+        });
+        // The two sideways rows (capture cards, channel phones) slide left to right as the page
+        // scrolls past them: from the first card while the row enters to the last as it leaves.
+        // Apple-style: each block holds in the middle of the screen while its row slides across,
+        // one screen-width of vertical scroll per card, then the page carries on.
+        gsap.utils.toArray(".pfm__pin").forEach((block) => {
+          const row = block.querySelector(".pfm__scroll");
+          // Slide the cards with a transform, not scrollLeft: iOS Safari doesn't repaint a
+          // scrollLeft change on a native scroller during page scroll, so the row looked frozen.
+          row.style.overflow = "hidden";
+          const travel = () => row.scrollWidth - row.clientWidth;
+          gsap.fromTo(row.children, { x: 0 }, {
+            x: () => -travel(), ease: "none",
+            scrollTrigger: { trigger: block, start: "center center", end: () => "+=" + travel() * 1.4, pin: true, pinSpacing: true, scrub: 0.5, invalidateOnRefresh: true },
+          });
         });
         const count = root.current.querySelector(".pfm__count");
         if (count) {
