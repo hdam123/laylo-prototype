@@ -152,6 +152,10 @@ ul { list-style: none; }
     opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s;
   }
   .mmenu.is-open { opacity: 1; visibility: visible; transition: opacity .35s; }
+  /* Closed, the menu collapses to zero height once it has faded out. iOS Safari tints its
+     status bar and toolbar from full-screen fixed layers, even invisible ones, so a hidden
+     dark menu covering the screen kept both bars black. */
+  .mmenu:not(.is-open) { bottom: auto; height: 0; padding-bottom: 0; overflow: hidden; transition: opacity .35s, visibility 0s .35s, height 0s .35s, padding 0s .35s; }
   html.menu-open { overflow: hidden; }
   .mmenu__bar { display: flex; align-items: center; justify-content: space-between; height: 60rem; flex: none; }
   .mmenu__logo { width: 86.34rem; height: 23rem; }
