@@ -19,6 +19,8 @@ export const FOOTER = {
     { title: "Resources", links: [["Case studies", "./case-studies.html"], ["Greatest hits", "#greatest-hits"], ["Blog", "#"], ["Help center", "#"], ["Developers", "#"]] },
     { title: "Company", links: [["About", "./about.html"], ["Careers", "#"], ["Press", "#"], ["Contact", "#"]] },
   ],
+  // Mobile: one short list instead of the four columns.
+  simple: [["Platform", "#platform"], ["Solutions", "#solutions"], ["Case studies", "./case-studies.html"], ["Greatest hits", "#greatest-hits"], ["About", "./about.html"], ["Pricing", "#"]],
   social: [["Instagram", "https://www.instagram.com/laylo"], ["TikTok", "https://www.tiktok.com/@laylo"], ["LinkedIn", "https://www.linkedin.com/company/laylo"], ["X", "https://x.com/laylo"]], // PLACEHOLDER handles
   legal: [["Privacy", "#"], ["Terms", "#"], ["Cookie settings", "#"]],
 };

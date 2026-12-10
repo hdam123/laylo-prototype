@@ -40,6 +40,7 @@ export function Strip({ primaryCta = false, feed = false } = {}) {
       const track = root.current.querySelector(".strip__track");
       const items = track.children;
       let setW = 0, x = 0, speed = 1, targetSpeed = 1, dir = 1, boost = 0, active = false;
+      let dragging = false, lastX = 0, fling = 0, resume;
 
       const measure = () => {
         setW = items[data.length].offsetLeft - items[0].offsetLeft;
@@ -56,7 +57,8 @@ export function Strip({ primaryCta = false, feed = false } = {}) {
         const f = dt / 16.67;
         speed += (targetSpeed - speed) * 0.06 * f;
         boost *= Math.pow(0.92, f);
-        x -= (0.55 * rem() * dir + boost) * speed * f;
+        fling *= Math.pow(0.94, f);
+        if (!dragging) x -= (0.55 * rem() * dir + boost) * speed * f - fling * f;
         x = wrap();
         gsap.set(track, { x });
       };
@@ -74,7 +76,29 @@ export function Strip({ primaryCta = false, feed = false } = {}) {
       });
 
       track.addEventListener("mouseenter", () => { targetSpeed = 0; });
-      track.addEventListener("mouseleave", () => { targetSpeed = 1; });
+      track.addEventListener("mouseleave", () => { if (!dragging) targetSpeed = 1; });
+
+      // Swipe / drag: the strip follows the finger, flings on release, then drifts on again.
+      const vp = root.current.querySelector(".strip__viewport");
+      vp.addEventListener("pointerdown", (e) => {
+        dragging = true; lastX = e.clientX; fling = 0; speed = targetSpeed = 0; boost = 0;
+        clearTimeout(resume);
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        lastX = e.clientX;
+        fling = dx;
+        x = gsap.utils.wrap(-2 * setW, -setW, x + dx);
+        gsap.set(track, { x });
+      });
+      const release = () => {
+        if (!dragging) return;
+        dragging = false;
+        resume = setTimeout(() => { targetSpeed = 1; }, 1200);
+      };
+      window.addEventListener("pointerup", release);
+      window.addEventListener("pointercancel", release);
 
       // Scroll-linked entrance for the headline, strip and copy.
       gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 85%", end: "top 15%", scrub: 0.6 } })

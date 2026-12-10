@@ -70,6 +70,10 @@ export function Footer({ wiggle = true } = {}) {
             <span class="ft__colTitle">${c.title}</span>
             ${c.links.map(([l, h]) => html`<${FtLink} key=${l} label=${l} href=${h} />`)}
           </nav>`)}
+        <div class="ft__links fA">
+          <nav class="ft__simple" aria-label="Footer">${FOOTER.simple.map(([l, h]) => html`<${FtLink} key=${l} label=${l} href=${h} />`)}</nav>
+          <nav class="ft__simple ft__simple--social" aria-label="Social">${FOOTER.social.map(([l, h]) => html`<${FtLink} key=${l} label=${l} href=${h} />`)}</nav>
+        </div>
       </div>
       <svg class="ft__mark" viewBox="0 0 1320 351.628" role="img" aria-label="Laylo">
         <path class="ft__letter" d=${L1} fill="white" />

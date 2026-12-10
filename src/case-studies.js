@@ -111,7 +111,6 @@ function Cover({ c, i }) {
     <a class="lib-cover" href=${c.href} target="_blank" rel="noopener" style=${{ "--cover": COVER_COLORS[i % COVER_COLORS.length] }}>
       <span class="lib-cover__img">
         <img src=${c.img} alt="" loading="lazy" />
-        <span class="lib-cover__mast" role="img" aria-label="Laylo"></span>
         <span class="lib-cover__no fB">${CAT_LABEL[c.cat]} · Nº ${String(n + 1).padStart(2, "0")}</span>
       </span>
       <span class="lib-cover__band">

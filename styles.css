@@ -1027,3 +1027,139 @@ ul { list-style: none; }
   html, body { scrollbar-width: none; }
   html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 }
+
+/* Platform rows on mobile follow the page scroll, so no snapping (it would fight the scrub). */
+@media (max-width: 767px) {
+  .pfm__scroll { scroll-snap-type: none; }
+}
+@media (max-width: 767px) {
+  .pfm__pin { display: flex; flex-direction: column; align-items: center; width: 100%; }
+  .pfm__ai .pfm__pin { background: transparent; }
+}
+
+/* ---------- Mobile hero: full-height photo, product pieces floating over it ---------- */
+.hm { display: none; }
+@media (max-width: 767px) {
+  :root .hero__left { height: 100%; }
+  :root .hero__right { display: none; }
+  /* No bottom darkening: it sat over the cards. A soft shade behind the headline only, under the cards. */
+  :root .hero__left::after { display: none; }
+  :root .hero__img::after { background: linear-gradient(to bottom, transparent 62%, rgba(0, 0, 0, .7) 82%, #000), radial-gradient(ellipse 75% 22% at 50% 50%, rgba(0, 0, 0, .35), transparent), rgba(0, 0, 0, .08); }
+  /* Matches Figma "Mobile — Home 03": copy mid-screen, cards stacked at the bottom. */
+  :root .hero__copy { bottom: 351rem; }
+  :root .hd__progress { display: none; }
+
+  .hm { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .hm__a, .hm__b { position: absolute; }
+  .hm__card {
+    color: #fff; font-size: 10rem; line-height: 1.3; background: rgba(17, 17, 18, .72);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, .12); border-radius: 14rem;
+    box-shadow: 0 18rem 40rem rgba(0, 0, 0, .35);
+  }
+  .hm__card small { display: block; font-size: 8.5rem; color: #a5a5ab; }
+  /* Cards rise in when their use case is the active one. */
+  .hm__a, .hm__b { opacity: 0; translate: 0 14rem; scale: .96; transition: opacity .6s, translate .7s cubic-bezier(.2, 1.4, .4, 1), scale .7s cubic-bezier(.2, 1.4, .4, 1); }
+  .hero__img.is-on .hm__a { opacity: 1; translate: 0 0; scale: 1; transition-delay: .35s; }
+  .hero__img.is-on .hm__b { opacity: 1; translate: 0 0; scale: 1; transition-delay: 1.1s; }
+
+  .hm__toast { display: flex; align-items: center; gap: 10rem; padding: 10rem 14rem 10rem 10rem; width: 200rem; color: #b9b9be; }
+  .hm__toast b { display: block; color: #fff; font-size: 11rem; font-weight: 500; }
+  .hm__ic { flex: none; width: 26rem; height: 26rem; }
+  .hm__ic svg, .hm__ic img { width: 100%; height: 100%; border-radius: 7rem; object-fit: cover; }
+
+  .hm__tour { width: 178rem; padding: 6rem 10rem 4rem; }
+  .hm__head { display: flex; align-items: center; gap: 8rem; padding: 4rem 0 8rem; font-weight: 500; font-size: 11rem; line-height: 1.15; }
+  .hm__head img { width: 30rem; height: 30rem; border-radius: 7rem; object-fit: cover; }
+  .hm__row { display: flex; align-items: center; gap: 8rem; padding: 6rem 0; border-top: 1px solid rgba(255, 255, 255, .1); }
+  .hm__row b { width: 20rem; text-align: center; font-weight: 500; font-size: 11rem; line-height: 1; }
+  .hm__row b small { font-size: 7rem; text-transform: uppercase; }
+  .hm__row span { flex: 1; font-weight: 500; }
+  .hm__row i { font-style: normal; padding: 4rem 9rem; border-radius: 99rem; background: #fff; color: #000; font-size: 8rem; font-weight: 600; }
+  .hm__row.is-on i { background: var(--purple); color: #fff; }
+
+  .hm__drop { display: flex; gap: 10rem; width: 210rem; padding: 8rem; }
+  .hm__drop > img { width: 62rem; height: 62rem; flex: none; border-radius: 9rem; object-fit: cover; }
+  .hm__drop > div { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2rem; }
+  .hm__drop b { font-size: 12rem; font-weight: 500; }
+  .hm__field { display: flex; align-items: center; justify-content: space-between; margin-top: 5rem; padding: 3rem 3rem 3rem 8rem; border: 1px solid rgba(255, 255, 255, .2); border-radius: 8rem; font-size: 9rem; white-space: nowrap; }
+  .hm__field i, .hm__sp { font-style: normal; padding: 4rem 8rem; border-radius: 6rem; background: #fff; color: #000; font-size: 8rem; font-weight: 600; }
+  .hm__sp { display: inline-flex; align-items: center; gap: 5rem; align-self: flex-start; margin-top: 5rem; border-radius: 99rem; background: #1ed760; }
+  .hm__sp svg { width: 12rem; }
+
+  .hm__ig { display: flex; gap: 8rem; width: 214rem; padding: 10rem; }
+  .hm__av { flex: none; width: 24rem; height: 24rem; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #000; font-size: 8rem; font-weight: 700; }
+  .hm__igCard { display: flex; gap: 8rem; align-items: center; margin-top: 7rem; padding: 5rem; border-radius: 9rem; background: rgba(255, 255, 255, .08); font-weight: 500; }
+  .hm__igCard img { width: 34rem; height: 34rem; border-radius: 6rem; object-fit: cover; }
+
+  /* Same spot on every slide: view card bottom-left, toast overlapping its bottom-right corner. */
+  .hm__a { left: 30rem; bottom: 85rem; }
+  .hm__b { right: 30rem; bottom: 30rem; }
+}
+
+/* Strip: swipe it sideways by hand; vertical swipes still scroll the page. */
+.strip__viewport { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.strip__viewport:active { cursor: grabbing; }
+.strip__media img { -webkit-user-drag: none; pointer-events: none; }
+
+/* Simplified footer: one short link list (mobile only; desktop keeps the four columns). */
+.ft__links { display: none; }
+@media (max-width: 767px) {
+  :root .ft__col { display: none; }
+  :root .ft__top { display: flex; flex-direction: column; gap: 40rem; margin-bottom: 48rem; }
+  .ft__links { display: flex; justify-content: space-between; padding-top: 28rem; border-top: 1px solid rgba(255, 255, 255, .3); }
+  .ft__simple { display: flex; flex-direction: column; align-items: flex-start; gap: 8rem; font-size: 16rem; font-weight: 500; line-height: 1.2; }
+  .ft__simple--social { align-items: flex-start; }
+  :root .ft__legal .ft__social { display: none; }
+  .ft__simple a { opacity: .95; }
+  :root .ft__legal { flex-direction: row; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 12rem; font-size: 12rem; border-top: 0; padding-top: 0; }
+  :root .ft__legalLinks, :root .ft__social { justify-content: flex-end; }
+  :root .ft__legal > span { opacity: .7; white-space: nowrap; }
+  :root .ft__legalLinks, :root .ft__social { gap: 16rem; flex-wrap: wrap; }
+}
+
+/* ================= Consolidated type scale (see type-scale.md) =================
+   Die Grotesk throughout. Sizes are Figma px: desktop / mobile.
+   Display 48/26 · Stat XL 64/44 · Stat L 36/32 · Title L 24/20 · Title M 20/18 · Title S 17/14
+   Lead 17/15 · Body 14 · Button 14 and 12 · Small 12 · Label 10.
+   html:root prefix so these win over cs.css and about.css, which load later. */
+
+/* Stat L */
+html:root .ag__stat, html:root .ab-timeline__year { font-size: 36rem; font-weight: 500; line-height: .95; }
+/* Title L */
+html:root .strip__name, html:root .ft__tagline, html:root .cs-card__name, html:root .pf__capName,
+html:root .pf__cardName, html:root .lib-cover__name { font-size: 24rem; font-weight: 500; line-height: .95; }
+/* Title M */
+html:root .ptool__name, html:root .ag__stepText, html:root .ab-story__bridge, html:root .cs-q24,
+html:root .ab-story-card__title, html:root .ab-mission .pillar__name { font-size: 20rem; font-weight: 500; line-height: 1.15; }
+/* Lead: text optical size everywhere */
+html:root .pf__sub, html:root .ag__sub, html:root .pillar__intro, html:root .lib-intro__sub,
+html:root .ab-hero__sub, html:root .ab-lead { font-size: max(17rem, 15px); line-height: 1.2; font-variation-settings: "opsz" 6; }
+/* Body */
+html:root .ag__quote, html:root .ptool__body, html:root .tm__quote, html:root .lib-cover__head,
+html:root .cs-body, html:root .strip__copy p, html:root .strip__meta { font-size: 14rem; line-height: 1.2; font-variation-settings: "opsz" 6; }
+/* Label: one optical size */
+html:root .pf__labelAi, html:root .ag__stepHead, html:root .ag__stepNum, html:root .pf__revLabel,
+html:root .ag__client, html:root .pf__agentName, html:root .ab-rec__n { font-variation-settings: "opsz" 6; }
+
+@media (max-width: 767px) {
+  html:root .ag__stat, html:root .ab-timeline__year { font-size: 32rem; line-height: 1.04; }
+  html:root .strip__name, html:root .cs-card__name, html:root .pf__capName,
+  html:root .pf__cardName, html:root .lib-cover__name, html:root .pfm__label,
+  html:root .pfm__ai .pfm__label { font-size: 20rem; line-height: 1.04; }
+  /* Footer tagline matches the Display headings (e.g. "The world's most iconic…"). */
+  html:root .ft__tagline { font-size: 26rem; line-height: 1.04; }
+  html:root .ptool__name, html:root .ag__stepText, html:root .ab-story__bridge, html:root .cs-q24,
+  html:root .ab-story-card__title, html:root .ab-mission .pillar__name { font-size: 18rem; line-height: 1.2; }
+  html:root .pf__sub, html:root .ag__sub, html:root .pillar__intro, html:root .lib-intro__sub,
+  html:root .ab-hero__sub, html:root .ab-lead, html:root .ft__simple { font-size: 15rem; line-height: 1.3; }
+  html:root .ag__quote, html:root .ptool__body, html:root .tm__quote, html:root .lib-cover__head,
+  html:root .cs-body, html:root .strip__copy p, html:root .ab-story__text { line-height: 1.3; }
+}
+
+/* About mission reuses .pillar; the homepage tools toggle must not hide it on mobile. */
+@media (max-width: 767px) {
+  html:root .ab-mission .pillar { display: flex; }
+  html:root .ab-mission .pillar__name { display: block; }
+  html:root .ab-mission .pillar__intro { text-align: left; }
+}

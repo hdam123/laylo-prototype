@@ -186,6 +186,34 @@ function caseTimeline(el) {
   return tl;
 }
 
+// ---------- Mobile: pieces pulled out of the phone, floating over the full-height photo ----------
+// Two cards per use case: the fan's view and its payoff. Placed per photo in styles.css (.hm--key).
+function MobFloats({ c }) {
+  const toast = html`<div class="hm__card hm__toast"><span class="hm__ic">${c.key === "album" ? html`<${Spotify} />` : c.key === "merch" ? html`<img src=${c.art} alt="" />` : html`<${Check} />`}</span><span><b>${c.toast[0]}</b>${c.toast[1]}</span></div>`;
+  let view;
+  if (c.key === "tour") view = html`
+    <div class="hm__card hm__tour">
+      <div class="hm__head"><img src=${c.art} alt="" /><span><small>${c.artist}</small>${c.title}</span></div>
+      ${c.stops.slice(0, 3).map((s) => html`<div key=${s.city} class=${"hm__row" + (s.open ? " is-on" : "")}><b>${s.d}<small>${s.m}</small></b><span>${s.city}<small>${s.venue}</small></span><i>${s.open ? "You're in" : "RSVP"}</i></div>`)}
+    </div>`;
+  else if (c.key === "event") view = html`
+    <div class="hm__card hm__drop">
+      <img src=${c.art} alt="" />
+      <div><small>${c.eyebrow}</small><b>${c.title}</b><div class="hm__field"><span>${c.number}</span><i>RSVP</i></div></div>
+    </div>`;
+  else if (c.key === "album") view = html`
+    <div class="hm__card hm__drop">
+      <img src=${c.art} alt="" />
+      <div><small>${c.eyebrow}</small><b>${c.title}</b><span class="hm__sp"><${Spotify} /> Pre-save on Spotify</span></div>
+    </div>`;
+  else view = html`
+    <div class="hm__card hm__ig">
+      <span class="hm__av">SB</span>
+      <div><b>${c.handle}</b> saw your comment! here’s your first-access link<div class="hm__igCard"><img src=${c.art} alt="" /><span>${c.product[0]}<small>${c.handle}.laylo.co</small></span></div></div>
+    </div>`;
+  return html`<div class=${"hm hm--" + c.key}><div class="hm__a">${view}</div><div class="hm__b">${toast}</div></div>`;
+}
+
 export function Hero() {
   const root = useRef();
   const openModal = useModal();
@@ -205,6 +233,7 @@ export function Hero() {
         if (i === active) return;
         loops.forEach((l, k) => (k === i ? l.restart() : l.pause()));
         items.forEach((it, k) => it.classList.toggle("is-on", k === i));
+        imgs.forEach((im, k) => im.classList.toggle("is-on", k === i));
         fills.forEach((f, k) => k !== i && gsap.set(f, { scaleX: k < i ? 1 : 0 }));
         active = i;
       };
@@ -218,7 +247,7 @@ export function Hero() {
 
       gsap.fromTo(".hero__lineInner", { yPercent: 110 }, { yPercent: 0, duration: 1.1, ease: "power4.out", stagger: 0.08, delay: 0.15 });
       gsap.fromTo(".hero__ctas .pill, .hd__progress", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out", stagger: 0.08, delay: 0.55 });
-      gsap.from(".hero__img--0 img", { scale: 1.12, duration: 1.6, ease: "power3.out" });
+      gsap.from(".hero__img--0 > img", { scale: 1.12, duration: 1.6, ease: "power3.out" });
       activate(0);
 
       const mm = gsap.matchMedia();
@@ -267,7 +296,7 @@ export function Hero() {
         <div class="hero__stage hd__stage">${HERO_CASES.map((c, i) => html`<${Case} key=${c.key} c=${c} i=${i} />`)}</div>
       </div>
       <div class="hero__left">
-        ${HERO_CASES.map((h, i) => html`<div key=${h.key} class=${`hero__img hero__img--${i}`}><img src=${h.img} alt="" /></div>`)}
+        ${HERO_CASES.map((h, i) => html`<div key=${h.key} class=${`hero__img hero__img--${i}`}><img src=${h.img} alt="" /><${MobFloats} c=${h} /></div>`)}
       </div>
       <div class="hero__copy">
         <h1 class="hero__title fC">

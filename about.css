@@ -75,7 +75,7 @@
 .ab-rec--3 .ab-rec__sleeve { background: #fff; color: var(--ink); }
 
 /* 01 Prologue: the wordmark, oversized and bleeding off the sleeve, with a pill. */
-.ab-cv0__mark { position: absolute; left: -3%; bottom: 17%; width: 106%; height: auto; }
+.ab-cv0__mark { position: absolute; left: 7%; bottom: 20%; width: 86%; height: auto; }
 .ab-cv0__pill { position: absolute; left: 7%; top: 19%; padding: 1.6cqw 3.4cqw; border-radius: 99px; background: #fff; color: var(--purple); font-size: 3.6cqw; font-weight: 600; text-transform: uppercase; }
 
 /* Cover lines, set like the site's headlines. */

@@ -273,3 +273,11 @@
 
 /* Covers: no category capsule over the photo (all sizes). */
 .lib-cover__no { display: none; }
+
+/* Mobile filter pill: the tabs fade out under its right edge instead of being cut off. */
+@media (max-width: 767px) {
+  .lib-filter::after {
+    content: ""; position: sticky; right: -4rem; flex: none; width: 40rem; margin: -4rem -4rem -4rem -14rem;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff 75%); pointer-events: none;
+  }
+}
