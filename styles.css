@@ -1046,7 +1046,7 @@ ul { list-style: none; }
   :root .hero__left::after { display: none; }
   :root .hero__img::after { background: linear-gradient(to bottom, transparent 62%, rgba(0, 0, 0, .7) 82%, #000), radial-gradient(ellipse 75% 22% at 50% 50%, rgba(0, 0, 0, .35), transparent), rgba(0, 0, 0, .08); }
   /* Matches Figma "Mobile — Home 03": copy mid-screen, cards stacked at the bottom. */
-  :root .hero__copy { bottom: 351rem; }
+  :root .hero__copy { bottom: 286rem; }
   :root .hd__progress { display: none; }
   /* Only "Get a demo" under the headline on phones; Sign up is already in the nav. */
   :root .hero__ctas .pill--purple { display: none; }
