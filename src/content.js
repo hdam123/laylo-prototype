@@ -247,7 +247,7 @@ export const HERO_CASES = [
     toast: ["You’re on the list", "We’ll text your ticket code Friday at 10"],
   },
   {
-    key: "album", word: "ALBUM", img: A("hero-show.jpg"),
+    key: "album", word: "ALBUM", img: A("hero-diplo.jpg"),
     eyebrow: "Diplo", art: HD("album.jpg"), title: "New album", sub: "Out Friday. Pre-save and get a text when it drops.",
     toast: ["Pre-saved ✓", "You’re now following Diplo on Spotify"],
   },
