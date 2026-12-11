@@ -1048,6 +1048,10 @@ ul { list-style: none; }
   /* Matches Figma "Mobile — Home 03": copy mid-screen, cards stacked at the bottom. */
   :root .hero__copy { bottom: 351rem; }
   :root .hd__progress { display: none; }
+  /* Only "Get a demo" under the headline on phones; Sign up is already in the nav. */
+  :root .hero__ctas .pill--purple { display: none; }
+  /* Diplo (album): taller than the screen and lifted, so his face sits above the centred headline. */
+  :root .hero__img--2 img { height: calc(100% + 80rem); margin-top: -80rem; }
 
   .hm { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
   .hm__a, .hm__b { position: absolute; }
